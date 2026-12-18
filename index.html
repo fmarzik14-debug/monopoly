@@ -63,7 +63,7 @@
     /* ============ ИГРОВОЕ ПОЛЕ 11x11 (MONOPOLY ONE) ============ */
     .board-shell {
       width: 100%;
-      max-width: min(calc(100vh - 16px), 980px);
+      max-width: 980px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
     }
@@ -1024,7 +1024,7 @@
                 <div class="min-w-0 flex-1">
                   <div id="center-turn-banner" class="text-[11px] sm:text-sm font-black text-white truncate">—</div>
                   <div class="flex items-center gap-1.5 mt-0.5">
-                    <span class="text-[9px] sm:text-[10px] font-bold text-slate-400">СТАРТ: +300к</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold text-slate-400">СТАРТ: +2.000 ₸</span>
                     <span id="double-badge"
                       class="hidden px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider">ДУБЛЬ!</span>
                   </div>
@@ -1048,7 +1048,7 @@
                   </button>
                   <button id="btn-jail-pay" type="button"
                     class="hidden px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 disabled:opacity-40 text-amber-200 font-extrabold text-[11px] transition">
-                    Выкуп 50к
+                    Выкуп 500 ₸
                   </button>
                   <button id="btn-open-casino" type="button"
                     class="hidden px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-40 text-yellow-200 font-black text-xs shadow transition">
@@ -1102,7 +1102,7 @@
           </button>
           <button id="mob-btn-jail-pay" type="button"
             class="hidden col-span-2 py-2.5 rounded-2xl bg-amber-500/25 border border-amber-400/50 disabled:opacity-40 text-amber-200 font-extrabold text-xs">
-            Выкуп из тюрьмы (50к)
+            Выкуп из тюрьмы (500 ₸)
           </button>
           <button id="mob-btn-casino" type="button"
             class="hidden col-span-2 py-3 rounded-2xl bg-purple-600 disabled:opacity-40 text-yellow-200 font-black text-sm shadow-lg">
@@ -1185,12 +1185,12 @@
         <div class="space-y-1.5">
           <div class="text-[11px] font-bold uppercase text-purple-200">1. Размер ставки</div>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-bet="50000"
-              class="casino-bet-btn py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">50к</button>
-            <button type="button" data-bet="100000"
-              class="casino-bet-btn py-2 rounded-xl bg-[#34264f] border border-purple-400/40 text-white font-black text-xs">100к</button>
-            <button type="button" data-bet="200000"
-              class="casino-bet-btn py-2 rounded-xl bg-[#34264f] border border-purple-400/40 text-white font-black text-xs">200к</button>
+            <button type="button" data-bet="500"
+              class="casino-bet-btn py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">500</button>
+            <button type="button" data-bet="1000"
+              class="casino-bet-btn py-2 rounded-xl bg-[#34264f] border border-purple-400/40 text-white font-black text-xs">1.000</button>
+            <button type="button" data-bet="2000"
+              class="casino-bet-btn py-2 rounded-xl bg-[#34264f] border border-purple-400/40 text-white font-black text-xs">2.000</button>
           </div>
         </div>
 
@@ -1278,16 +1278,16 @@
         <div id="auc-controls" class="space-y-2">
           <div class="grid grid-cols-2 gap-1.5">
             <button id="btn-auc-min" type="button"
-              class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-35 text-slate-950 font-black text-xs">+10к</button>
+              class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-35 text-slate-950 font-black text-xs">+100</button>
             <button id="btn-auc-plus50" type="button"
-              class="py-2 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-35 text-slate-950 font-black text-xs">+50к</button>
+              class="py-2 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-35 text-slate-950 font-black text-xs">+500</button>
             <button id="btn-auc-plus100" type="button"
-              class="py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-35 text-white font-black text-xs">+100к</button>
+              class="py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-35 text-white font-black text-xs">+1.000</button>
             <button id="btn-auc-nominal" type="button"
               class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-35 text-slate-950 font-black text-xs">Номинал</button>
           </div>
           <div class="flex gap-1.5">
-            <input id="auc-custom-input" type="number" step="10000" min="10000" placeholder="Своя ставка"
+            <input id="auc-custom-input" type="number" step="100" min="100" placeholder="Своя ставка"
               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#1a1d26] border border-[#3b3f4f] text-white font-bold text-xs focus:outline-none focus:border-amber-400" />
             <button id="btn-auc-custom" type="button"
               class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/50 disabled:opacity-35 text-amber-200 font-black text-xs">Ставка</button>
@@ -1316,11 +1316,14 @@
       <ul class="p-5 overflow-y-auto space-y-2.5 text-xs text-slate-200 leading-relaxed list-disc pl-8">
         <li><b>Поле 11×11 (40 клеток):</b> движение по часовой стрелке: <b>СТАРТ</b> (слева сверху) → <b>Тюрьма /
             Визит</b> (справа сверху) → <b>Казино / Джекпот</b> (справа снизу) → <b>В тюрьму!</b> (слева снизу).</li>
-        <li><b>Поле «СТАРТ»:</b> за каждый проход круга и попадание выдаётся <b>+300 000 ₸ (300к)</b>.</li>
+        <li><b>Поле «СТАРТ»:</b> за каждый проход круга и попадание выдаётся <b>+2.000 ₸</b>. Стартовый капитал —
+          <b>15.000 ₸</b>.
+        </li>
         <li><b>Дубли:</b> выпал дубль — бросаете ещё раз! Три дубля подряд отправляют в тюрьму.</li>
-        <li><b>Транспорт (4 объекта):</b> все стоят по <b>200к</b>. Аренда: <b>25к / 50к / 100к / 200к</b> (считаются
+        <li><b>Транспорт (4 объекта):</b> все стоят по <b>2.000 ₸</b>. Аренда: <b>250 / 500 / 1.000 / 2.000 ₸</b>
+          (считаются
           только незаложенные).</li>
-        <li><b>Коммунальные (Горсвет, Водоканал):</b> аренда <b>сумма кубиков × 10 000 ₸</b> (за 1) и <b>× 25 000 ₸</b>
+        <li><b>Коммунальные (Горсвет, Водоканал):</b> аренда <b>сумма кубиков × 40 ₸</b> (за 1) и <b>× 100 ₸</b>
           (за 2).</li>
         <li><b>Строительство филиалов:</b> разрешено только если собраны <b>все улицы этого цвета</b> и ни одна из них
           не заложена.</li>
@@ -1330,7 +1333,7 @@
           (срок — <b>15 ходов</b>). Аренда на заложенном поле <b>0 ₸</b>, выкуп стоит <b>55%</b>. Не выкупленное вовремя
           поле возвращается в банк!</li>
         <li><b>Аукцион (🔨):</b> при отказе от покупки поле выставляется на торги для остальных игроков (старт с
-          <b>10к</b>, шаг <b>+10к / +50к / +100к</b> или своя сумма).
+          <b>100 ₸</b>, шаг <b>+100 / +500 / +1.000</b> или своя сумма).
         </li>
         <li><b>Подсветка владений:</b> нажмите на карточку любого игрока слева, чтобы подсветить все его поля!</li>
       </ul>
@@ -1375,18 +1378,18 @@
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[11px] font-bold">
                 <span class="text-slate-400">Деньги:</span>
-                <input id="tc-from-cash-input" type="number" min="0" step="10000" value="0"
+                <input id="tc-from-cash-input" type="number" min="0" step="100" value="0"
                   class="w-28 px-2 py-1 rounded-lg bg-[#1a1d26] border border-[#3b3f4f] text-emerald-300 font-black text-right text-xs focus:outline-none focus:border-sky-400" />
               </div>
-              <input id="tc-from-cash-slider" type="range" min="0" max="1000000" step="10000" value="0"
+              <input id="tc-from-cash-slider" type="range" min="0" max="15000" step="100" value="0"
                 class="trade-slider" />
               <div class="flex gap-1">
-                <button type="button" data-side="from" data-add="50000"
-                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+50к</button>
-                <button type="button" data-side="from" data-add="100000"
-                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+100к</button>
-                <button type="button" data-side="from" data-add="500000"
-                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+500к</button>
+                <button type="button" data-side="from" data-add="500"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+500</button>
+                <button type="button" data-side="from" data-add="1000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+1.000</button>
+                <button type="button" data-side="from" data-add="5000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+5.000</button>
                 <button type="button" data-side="from" data-add="reset"
                   class="tc-quick px-2 py-1 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">Сброс</button>
               </div>
@@ -1413,18 +1416,18 @@
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[11px] font-bold">
                 <span class="text-slate-400">Деньги:</span>
-                <input id="tc-to-cash-input" type="number" min="0" step="10000" value="0"
+                <input id="tc-to-cash-input" type="number" min="0" step="100" value="0"
                   class="w-28 px-2 py-1 rounded-lg bg-[#1a1d26] border border-[#3b3f4f] text-amber-300 font-black text-right text-xs focus:outline-none focus:border-sky-400" />
               </div>
-              <input id="tc-to-cash-slider" type="range" min="0" max="1000000" step="10000" value="0"
+              <input id="tc-to-cash-slider" type="range" min="0" max="15000" step="100" value="0"
                 class="trade-slider" />
               <div class="flex gap-1">
-                <button type="button" data-side="to" data-add="50000"
-                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+50к</button>
-                <button type="button" data-side="to" data-add="100000"
-                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+100к</button>
-                <button type="button" data-side="to" data-add="500000"
-                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+500к</button>
+                <button type="button" data-side="to" data-add="500"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+500</button>
+                <button type="button" data-side="to" data-add="1000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+1.000</button>
+                <button type="button" data-side="to" data-add="5000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+5.000</button>
                 <button type="button" data-side="to" data-add="reset"
                   class="tc-quick px-2 py-1 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">Сброс</button>
               </div>
@@ -1567,11 +1570,11 @@
         <div class="grid grid-cols-3 gap-2">
           <div class="rounded-xl bg-black/25 border border-white/10 p-2">
             <div class="text-[9px] font-bold uppercase text-slate-400">Наличные</div>
-            <div id="end-stat-cash" class="text-xs sm:text-sm font-black text-emerald-300 mt-0.5">0к</div>
+            <div id="end-stat-cash" class="text-xs sm:text-sm font-black text-emerald-300 mt-0.5">0 ₸</div>
           </div>
           <div class="rounded-xl bg-black/25 border border-white/10 p-2">
             <div class="text-[9px] font-bold uppercase text-slate-400">Капитал</div>
-            <div id="end-stat-worth" class="text-xs sm:text-sm font-black text-amber-300 mt-0.5">0к</div>
+            <div id="end-stat-worth" class="text-xs sm:text-sm font-black text-amber-300 mt-0.5">0 ₸</div>
           </div>
           <div class="rounded-xl bg-black/25 border border-white/10 p-2">
             <div class="text-[9px] font-bold uppercase text-slate-400">Улиц / Домов</div>
@@ -1659,10 +1662,12 @@
     'use strict';
 
     // ============ КОНСТАНТЫ ИГРЫ ============
-    const START_MONEY = 1500000;
-    const START_BONUS = 300000;      // 300к за каждый круг / попадание на СТАРТ
-    const JAIL_FINE = 50000;
-    const TRANSPORT_RENTS = [25000, 50000, 100000, 200000];
+    const START_MONEY = 15000;
+    const START_BONUS = 2000;        // за каждый круг / попадание на СТАРТ
+    const JAIL_FINE = 500;
+    const TRANSPORT_RENTS = [250, 500, 1000, 2000];
+    const UTIL_MULT_ONE = 40;        // коммуналка: сумма кубиков × 40 (одна)
+    const UTIL_MULT_TWO = 100;       // коммуналка: сумма кубиков × 100 (обе)
     const MORTGAGE_RATE = 0.5;       // 50% от цены при залоге
     const UNMORTGAGE_RATE = 0.55;    // 55% от цены при выкупе
     const MORTGAGE_MAX_TURNS = 15;   // как в Monopoly One: 15 ходов на выкуп
@@ -1703,68 +1708,68 @@
     const BOARD_CELLS = [
       // Верхний ряд (0..10)
       { id: 0, type: 'start', name: 'СТАРТ', icon: '🚀' },
-      { id: 1, type: 'prop', group: 'brown', color: '#92400e', city: 'Караганда', name: 'Майкудук', price: 60000, rent: 10000, houseCost: 50000 },
+      { id: 1, type: 'prop', group: 'brown', color: '#92400e', city: 'Караганда', name: 'Майкудук', price: 600, rents: [20, 100, 300, 900, 1600, 2500], houseCost: 500 },
       { id: 2, type: 'chance', name: 'Шанс', icon: '❓' },
-      { id: 3, type: 'prop', group: 'brown', color: '#92400e', city: 'Караганда', name: 'Пришахтинск', price: 60000, rent: 12000, houseCost: 50000 },
-      { id: 4, type: 'tax', name: 'Подоход. налог', amount: 200000, icon: '💸' },
-      { id: 5, type: 'rail', city: 'Транспорт', name: 'Вокзал Караганда', icon: '🚆', color: '#334155', price: 200000 },
-      { id: 6, type: 'prop', group: 'sky', color: '#0284c7', city: 'Караганда', name: 'Сортировка', price: 100000, rent: 16000, houseCost: 50000 },
+      { id: 3, type: 'prop', group: 'brown', color: '#92400e', city: 'Караганда', name: 'Пришахтинск', price: 600, rents: [40, 200, 600, 1800, 3200, 4500], houseCost: 500 },
+      { id: 4, type: 'tax', name: 'Подоход. налог', amount: 2000, icon: '💸' },
+      { id: 5, type: 'rail', city: 'Транспорт', name: 'Вокзал Караганда', icon: '🚆', color: '#334155', price: 2000 },
+      { id: 6, type: 'prop', group: 'sky', color: '#0284c7', city: 'Караганда', name: 'Сортировка', price: 1000, rents: [60, 300, 900, 2700, 4000, 5500], houseCost: 500 },
       { id: 7, type: 'chance', name: 'Шанс', icon: '❓' },
-      { id: 8, type: 'prop', group: 'sky', color: '#0284c7', city: 'Караганда', name: 'Юго-Восток', price: 100000, rent: 18000, houseCost: 50000 },
-      { id: 9, type: 'prop', group: 'sky', color: '#0284c7', city: 'Караганда', name: 'Ул. Гоголя', price: 120000, rent: 22000, houseCost: 50000 },
+      { id: 8, type: 'prop', group: 'sky', color: '#0284c7', city: 'Караганда', name: 'Юго-Восток', price: 1000, rents: [60, 300, 900, 2700, 4000, 5500], houseCost: 500 },
+      { id: 9, type: 'prop', group: 'sky', color: '#0284c7', city: 'Караганда', name: 'Ул. Гоголя', price: 1200, rents: [80, 400, 1000, 3000, 4500, 6000], houseCost: 500 },
       { id: 10, type: 'jail', name: 'ТЮРЬМА', icon: '⛓️' },
 
       // Правая колонка (11..20)
-      { id: 11, type: 'prop', group: 'pink', color: '#db2777', city: 'Караганда', name: 'Бухар-Жырау', price: 140000, rent: 25000, houseCost: 100000 },
-      { id: 12, type: 'util', city: 'Коммуналка', name: 'Горсвет', icon: '💡', color: '#0891b2', price: 150000 },
-      { id: 13, type: 'prop', group: 'pink', color: '#db2777', city: 'Караганда', name: 'ЦУМ Караганда', price: 140000, rent: 26000, houseCost: 100000 },
-      { id: 14, type: 'prop', group: 'pink', color: '#db2777', city: 'Караганда', name: 'Караганда-Арена', price: 160000, rent: 30000, houseCost: 100000 },
-      { id: 15, type: 'rail', city: 'Транспорт', name: 'Старый вокзал', icon: '🚂', color: '#334155', price: 200000 },
-      { id: 16, type: 'prop', group: 'orange', color: '#ea580c', city: 'Караганда', name: 'Парк Победы', price: 180000, rent: 32000, houseCost: 100000 },
+      { id: 11, type: 'prop', group: 'pink', color: '#db2777', city: 'Караганда', name: 'Бухар-Жырау', price: 1400, rents: [100, 500, 1500, 4500, 6250, 7500], houseCost: 1000 },
+      { id: 12, type: 'util', city: 'Коммуналка', name: 'Горсвет', icon: '💡', color: '#0891b2', price: 1500 },
+      { id: 13, type: 'prop', group: 'pink', color: '#db2777', city: 'Караганда', name: 'ЦУМ Караганда', price: 1400, rents: [100, 500, 1500, 4500, 6250, 7500], houseCost: 1000 },
+      { id: 14, type: 'prop', group: 'pink', color: '#db2777', city: 'Караганда', name: 'Караганда-Арена', price: 1600, rents: [120, 600, 1800, 5000, 7000, 9000], houseCost: 1000 },
+      { id: 15, type: 'rail', city: 'Транспорт', name: 'Старый вокзал', icon: '🚂', color: '#334155', price: 2000 },
+      { id: 16, type: 'prop', group: 'orange', color: '#ea580c', city: 'Караганда', name: 'Парк Победы', price: 1800, rents: [140, 700, 2000, 5500, 7500, 9500], houseCost: 1000 },
       { id: 17, type: 'chance', name: 'Шанс', icon: '❓' },
-      { id: 18, type: 'prop', group: 'orange', color: '#ea580c', city: 'Караганда', name: 'Сити Молл', price: 180000, rent: 34000, houseCost: 100000 },
-      { id: 19, type: 'prop', group: 'orange', color: '#ea580c', city: 'Караганда', name: 'Пр. Нуркена', price: 200000, rent: 38000, houseCost: 100000 },
+      { id: 18, type: 'prop', group: 'orange', color: '#ea580c', city: 'Караганда', name: 'Сити Молл', price: 1800, rents: [140, 700, 2000, 5500, 7500, 9500], houseCost: 1000 },
+      { id: 19, type: 'prop', group: 'orange', color: '#ea580c', city: 'Караганда', name: 'Пр. Нуркена', price: 2000, rents: [160, 800, 2200, 6000, 8000, 10000], houseCost: 1000 },
       { id: 20, type: 'casino', name: 'КАЗИНО', icon: '🎰' },
 
       // Нижний ряд (21..30, справа налево)
-      { id: 21, type: 'prop', group: 'red', color: '#dc2626', city: 'Астана', name: 'Коктал', price: 220000, rent: 40000, houseCost: 150000 },
+      { id: 21, type: 'prop', group: 'red', color: '#dc2626', city: 'Астана', name: 'Коктал', price: 2200, rents: [180, 900, 2500, 7000, 8750, 10500], houseCost: 1500 },
       { id: 22, type: 'chance', name: 'Шанс', icon: '❓' },
-      { id: 23, type: 'prop', group: 'red', color: '#dc2626', city: 'Астана', name: 'Лесозавод', price: 220000, rent: 42000, houseCost: 150000 },
-      { id: 24, type: 'prop', group: 'red', color: '#dc2626', city: 'Астана', name: 'ЕНУ', price: 240000, rent: 46000, houseCost: 150000 },
-      { id: 25, type: 'rail', city: 'Транспорт', name: 'Нурлы Жол', icon: '🚄', color: '#334155', price: 200000 },
-      { id: 26, type: 'prop', group: 'yellow', color: '#ca8a04', city: 'Астана', name: 'Наб. Есиль', price: 260000, rent: 48000, houseCost: 150000 },
-      { id: 27, type: 'prop', group: 'yellow', color: '#ca8a04', city: 'Астана', name: 'ТРЦ Керуен', price: 260000, rent: 50000, houseCost: 150000 },
-      { id: 28, type: 'util', city: 'Коммуналка', name: 'Водоканал', icon: '💧', color: '#0891b2', price: 150000 },
-      { id: 29, type: 'prop', group: 'yellow', color: '#ca8a04', city: 'Астана', name: 'Хан Шатыр', price: 280000, rent: 54000, houseCost: 150000 },
+      { id: 23, type: 'prop', group: 'red', color: '#dc2626', city: 'Астана', name: 'Лесозавод', price: 2200, rents: [180, 900, 2500, 7000, 8750, 10500], houseCost: 1500 },
+      { id: 24, type: 'prop', group: 'red', color: '#dc2626', city: 'Астана', name: 'ЕНУ', price: 2400, rents: [200, 1000, 3000, 7500, 9250, 11000], houseCost: 1500 },
+      { id: 25, type: 'rail', city: 'Транспорт', name: 'Нурлы Жол', icon: '🚄', color: '#334155', price: 2000 },
+      { id: 26, type: 'prop', group: 'yellow', color: '#ca8a04', city: 'Астана', name: 'Наб. Есиль', price: 2600, rents: [220, 1100, 3300, 8000, 9750, 11500], houseCost: 1500 },
+      { id: 27, type: 'prop', group: 'yellow', color: '#ca8a04', city: 'Астана', name: 'ТРЦ Керуен', price: 2600, rents: [220, 1100, 3300, 8000, 9750, 11500], houseCost: 1500 },
+      { id: 28, type: 'util', city: 'Коммуналка', name: 'Водоканал', icon: '💧', color: '#0891b2', price: 1500 },
+      { id: 29, type: 'prop', group: 'yellow', color: '#ca8a04', city: 'Астана', name: 'Хан Шатыр', price: 2800, rents: [240, 1200, 3600, 8500, 10250, 12000], houseCost: 1500 },
       { id: 30, type: 'gotojail', name: 'В ТЮРЬМУ', icon: '👮' },
 
       // Левая колонка (31..39, снизу вверх)
-      { id: 31, type: 'prop', group: 'green', color: '#16a34a', city: 'Астана', name: 'Астана Опера', price: 300000, rent: 58000, houseCost: 200000 },
-      { id: 32, type: 'prop', group: 'green', color: '#16a34a', city: 'Астана', name: 'Абу-Даби Пл.', price: 300000, rent: 60000, houseCost: 200000 },
+      { id: 31, type: 'prop', group: 'green', color: '#16a34a', city: 'Астана', name: 'Астана Опера', price: 3000, rents: [260, 1300, 3900, 9000, 11000, 12750], houseCost: 2000 },
+      { id: 32, type: 'prop', group: 'green', color: '#16a34a', city: 'Астана', name: 'Абу-Даби Пл.', price: 3000, rents: [260, 1300, 3900, 9000, 11000, 12750], houseCost: 2000 },
       { id: 33, type: 'chance', name: 'Шанс', icon: '❓' },
-      { id: 34, type: 'prop', group: 'green', color: '#16a34a', city: 'Астана', name: 'Байтерек', price: 320000, rent: 64000, houseCost: 200000 },
-      { id: 35, type: 'rail', city: 'Транспорт', name: 'Аэропорт', icon: '✈️', color: '#334155', price: 200000 },
+      { id: 34, type: 'prop', group: 'green', color: '#16a34a', city: 'Астана', name: 'Байтерек', price: 3200, rents: [280, 1500, 4500, 10000, 12000, 14000], houseCost: 2000 },
+      { id: 35, type: 'rail', city: 'Транспорт', name: 'Аэропорт', icon: '✈️', color: '#334155', price: 2000 },
       { id: 36, type: 'chance', name: 'Шанс', icon: '❓' },
-      { id: 37, type: 'prop', group: 'violet', color: '#7c3aed', city: 'Астана', name: 'Мангилик Ел', price: 350000, rent: 72000, houseCost: 200000 },
-      { id: 38, type: 'tax', name: 'Налог роскоши', amount: 100000, icon: '💎' },
-      { id: 39, type: 'prop', group: 'violet', color: '#7c3aed', city: 'Астана', name: 'EXPO-2017', price: 400000, rent: 90000, houseCost: 200000 },
+      { id: 37, type: 'prop', group: 'violet', color: '#7c3aed', city: 'Астана', name: 'Мангилик Ел', price: 3500, rents: [350, 1750, 5000, 11000, 13000, 15000], houseCost: 2000 },
+      { id: 38, type: 'tax', name: 'Налог роскоши', amount: 1000, icon: '💎' },
+      { id: 39, type: 'prop', group: 'violet', color: '#7c3aed', city: 'Астана', name: 'EXPO-2017', price: 4000, rents: [500, 2000, 6000, 14000, 17000, 20000], houseCost: 2000 },
     ];
 
     // Единая колода «Шанс» в стиле Monopoly One
     const CHANCE_CARDS = [
-      { text: 'получает возврат налога в размере 50к', amount: 50000 },
-      { text: 'получает дивиденды по акциям: +75к', amount: 75000 },
-      { text: 'выигрывает грант стартапа: +100к', amount: 100000 },
-      { text: 'получает наследство от дядюшки: +120к', amount: 120000 },
-      { text: 'фиксирует удачную сделку: +150к', amount: 150000 },
-      { text: 'ловит ошибку банка в свою пользу: +200к', amount: 200000 },
-      { text: 'празднует день рождения! Каждый игрок дарит по 25к', fromEachPlayer: 25000 },
-      { text: 'получает штраф за скорость на Мангилик Ел: −50к', amount: -50000 },
-      { text: 'оплачивает срочный ремонт авто: −80к', amount: -80000 },
-      { text: 'оплачивает медицинскую страховку: −100к', amount: -100000 },
-      { text: 'попадает под налоговую проверку: −150к', amount: -150000 },
-      { text: 'проводит капремонт филиалов (−25к за каждый филиал)', perHouse: 25000 },
-      { text: 'отправляется прямо на поле «СТАРТ» (+300к)!', moveTo: 0 },
+      { text: 'получает возврат налога: +500', amount: 500 },
+      { text: 'получает дивиденды по акциям: +750', amount: 750 },
+      { text: 'выигрывает грант стартапа: +1.000', amount: 1000 },
+      { text: 'получает наследство от дядюшки: +1.200', amount: 1200 },
+      { text: 'фиксирует удачную сделку: +1.500', amount: 1500 },
+      { text: 'ловит ошибку банка в свою пользу: +2.000', amount: 2000 },
+      { text: 'празднует день рождения! Каждый игрок дарит по 250', fromEachPlayer: 250 },
+      { text: 'получает штраф за скорость на Мангилик Ел: −500', amount: -500 },
+      { text: 'оплачивает срочный ремонт авто: −800', amount: -800 },
+      { text: 'оплачивает медицинскую страховку: −1.000', amount: -1000 },
+      { text: 'попадает под налоговую проверку: −1.500', amount: -1500 },
+      { text: 'проводит капремонт филиалов (−250 за каждый филиал)', perHouse: 250 },
+      { text: 'отправляется прямо на поле «СТАРТ» (+2.000)!', moveTo: 0 },
       { text: 'отправляется на экскурсию к «Байтереку»', moveTo: 34 },
       { text: 'едет экспрессом на вокзал «Нурлы Жол»', moveTo: 25 },
       { text: 'заглядывает в «ЦУМ Караганда»', moveTo: 13 },
@@ -1804,6 +1809,9 @@
 
     let gameState = null;
     let isAnimating = false;
+    let animatingPlayerId = null;
+    let shownState = null;
+    let incomingQueue = Promise.resolve();
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -1813,7 +1821,7 @@
     let auctionMinimized = false;
     let lastNotifiedAuctionId = null;
     let casinoMinimized = false;
-    let casinoBet = 50000;
+    let casinoBet = 500;
     let casinoPick = 'even';
     let bankruptModalShownFor = new Set();
     let lastWinnerShownId = null;
@@ -1845,14 +1853,9 @@
 
     function formatK(n) {
       const num = Math.round(Number(n) || 0);
-      if (num === 0) return '0к';
-      const abs = Math.abs(num);
       const sign = num < 0 ? '−' : '';
-      if (abs >= 1000) {
-        const k = abs / 1000;
-        return `${sign}${Number.isInteger(k) ? k : k.toFixed(1)}к`;
-      }
-      return `${sign}${abs} ₸`;
+      const grouped = String(Math.abs(num)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${sign}${grouped} ₸`;
     }
 
     function escapeHtml(str) {
@@ -2015,22 +2018,21 @@
       if (owned.mortgaged) return 0;
       if (cell.type === 'rail') {
         const count = getTransportCount(state, owned.ownerId, true);
-        return TRANSPORT_RENTS[Math.max(0, Math.min(TRANSPORT_RENTS.length - 1, count - 1))] || 25000;
+        return TRANSPORT_RENTS[Math.max(0, Math.min(TRANSPORT_RENTS.length - 1, count - 1))] || TRANSPORT_RENTS[0];
       }
       if (cell.type === 'util') {
         const count = getUtilCount(state, owned.ownerId, true);
-        return (diceSum || 7) * (count >= 2 ? 25000 : 10000);
+        return (diceSum || 7) * (count >= 2 ? UTIL_MULT_TWO : UTIL_MULT_ONE);
       }
       if (cell.type === 'prop') {
         const houses = owned.houses || 0;
         if (houses <= 0) {
           const monoActive = hasFullColorGroup(state, owned.ownerId, cell.group) && !hasAnyMortgagedInGroup(state, cell.group);
-          return monoActive ? cell.rent * 2 : cell.rent;
+          return monoActive ? cell.rents[0] * 2 : cell.rents[0];
         }
-        const multipliers = [1, 3, 6, 12, 18, 25];
-        return Math.round(cell.rent * multipliers[Math.min(houses, 5)]);
+        return cell.rents[Math.min(houses, 5)];
       }
-      return cell.rent || 0;
+      return 0;
     }
 
     function buildTransportTableHtml(activeCount, darkMode) {
@@ -2293,7 +2295,7 @@
       const focusPlayer = state.players.find((p) => p.id === focusId) || winner;
       const stats = getPlayerAssetStats(state, focusPlayer.id);
       const worth = calcPlayerNetWorth(state, focusPlayer);
-      setText('end-stat-cash', focusPlayer.bankrupt ? '0к' : formatK(focusPlayer.money));
+      setText('end-stat-cash', focusPlayer.bankrupt ? '0 ₸' : formatK(focusPlayer.money));
       setText('end-stat-worth', formatK(worth));
       setText('end-stat-assets', `${stats.propCount} / ${stats.houseCount}`);
 
@@ -2382,7 +2384,7 @@
       const mockState = {
         winnerId: 'demo-1',
         players: [
-          { id: 'demo-1', name: 'Арман', token: '👑', color: '#f59e0b', money: 1840000, bankrupt: false },
+          { id: 'demo-1', name: 'Арман', token: '👑', color: '#f59e0b', money: 18400, bankrupt: false },
           { id: 'demo-2', name: 'Данияр', token: '🏎️', color: '#3b82f6', money: 0, bankrupt: true, bankruptOrder: 3, bankruptBy: 'Арман' },
           { id: 'demo-3', name: 'Алина', token: '🚀', color: '#10b981', money: 0, bankrupt: true, bankruptOrder: 2, bankruptBy: 'Данияр' },
           { id: 'demo-4', name: 'Тимур', token: '🦁', color: '#ef4444', money: 0, bankrupt: true, bankruptOrder: 1, bankruptBy: null },
@@ -2635,7 +2637,7 @@
       } else if (data.type === 'STATE_UPDATE' && data.state) {
         gameState = data.state;
         broadcastState();
-        syncScreens();
+        applyIncomingState(data.state);
       } else if (data.type === 'CHAT_MSG' && data.text) {
         const sender = gameState.players.find((p) => p.id === data.playerId);
         if (!sender) return;
@@ -2690,7 +2692,7 @@
           if (!data) return;
           if (data.type === 'STATE' && data.state) {
             gameState = data.state;
-            syncScreens();
+            applyIncomingState(data.state);
           } else if (data.type === 'ERROR') {
             showToast(data.message || 'Ошибка входа', 'error');
             destroyPeer();
@@ -2847,7 +2849,7 @@
         winnerId: null,
         bankruptSeq: 0,
         properties: {},
-        logs: [{ text: `Игра на поле 11×11 началась! Игроков: ${count}. Круг (СТАРТ): +300к.`, type: 'event' }],
+        logs: [{ text: `Игра на поле 11×11 началась! Игроков: ${count}. Круг (СТАРТ): ${formatK(START_BONUS)}.`, type: 'event' }],
         players,
       };
       syncScreens();
@@ -2965,7 +2967,7 @@
             div.innerHTML = `
               <div class="text-sm sm:text-xl leading-none">🚀</div>
               <div class="font-black text-[6px] sm:text-[9px] leading-tight">СТАРТ</div>
-              <div class="font-extrabold text-[5.5px] sm:text-[8px] text-emerald-100">+300к</div>
+              <div class="font-extrabold text-[5.5px] sm:text-[8px] text-emerald-100">+2.000 ₸</div>
               <div id="tokens-${cell.id}" class="tokens-layer"></div>
             `;
           } else if (cell.id === 10) {
@@ -3067,6 +3069,7 @@
       buildBoardOnce();
       updateDiceDepth();
       renderGame();
+      if (!isAnimating) shownState = gameState;
     }
 
     function renderRoomLobby() {
@@ -3145,14 +3148,14 @@
                 pill.style.background = '#be123c';
                 pill.style.color = '#ffffff';
                 pill.style.borderColor = '#fecdd3';
-                pill.textContent = '0к';
+                pill.textContent = '0 ₸';
               } else {
                 pill.style.background = owner.color;
                 pill.style.color = getContrastText(owner.color);
                 pill.style.borderColor = '#ffffff';
                 if (cell.type === 'util') {
                   const uc = getUtilCount(gameState, owner.id, true);
-                  pill.textContent = uc >= 2 ? '×25' : '×10';
+                  pill.textContent = `×${uc >= 2 ? UTIL_MULT_TWO : UTIL_MULT_ONE}`;
                 } else {
                   const rent = calculateRent(gameState, cell, owned, 7);
                   pill.textContent = formatK(rent);
@@ -3214,21 +3217,19 @@
         }
       });
 
-      // Отрисовка фишек игроков
-      if (!isAnimating) {
-        gameState.players.forEach((p) => {
-          if (p.bankrupt) return;
-          const layer = $(`tokens-${p.pos}`);
-          if (!layer) return;
-          const tok = document.createElement('span');
-          tok.className = 'token-piece';
-          tok.dataset.pid = p.id;
-          tok.style.background = p.color;
-          tok.textContent = p.token;
-          tok.title = p.name;
-          layer.appendChild(tok);
-        });
-      }
+      // Отрисовка фишек игроков (двигающаяся фишка рисуется отдельно во время анимации)
+      gameState.players.forEach((p) => {
+        if (p.bankrupt || p.id === animatingPlayerId) return;
+        const layer = $(`tokens-${p.pos}`);
+        if (!layer) return;
+        const tok = document.createElement('span');
+        tok.className = 'token-piece';
+        tok.dataset.pid = p.id;
+        tok.style.background = p.color;
+        tok.textContent = p.token;
+        tok.title = p.name;
+        layer.appendChild(tok);
+      });
 
       // Панель игроков слева
       const activePlayer = gameState.players[gameState.turnIndex];
@@ -3422,6 +3423,59 @@
       }
     }
 
+    // ============ АНИМАЦИЯ ЧУЖОГО ХОДА ============
+    function renderSnapshot(snapshot) {
+      const live = gameState;
+      gameState = snapshot;
+      try {
+        syncScreens();
+      } finally {
+        gameState = live;
+      }
+    }
+
+    function isRemoteRoll(prev, next) {
+      if (!prev || !next || isLocalMode) return false;
+      if (prev.phase !== 'roll' || next.phase === 'roll') return false;
+      const roller = prev.players[prev.turnIndex];
+      return Boolean(roller) && roller.id !== myPlayerId;
+    }
+
+    async function playRemoteRoll(prev, next) {
+      const mover = prev.players[prev.turnIndex];
+      const after = next.players.find((p) => p.id === mover.id);
+      const [d1, d2] = next.dice || [1, 1];
+      const sum = d1 + d2;
+      const dist = after ? (after.pos - mover.pos + BOARD_CELLS.length) % BOARD_CELLS.length : 0;
+
+      isAnimating = true;
+      animatingPlayerId = mover.id;
+      renderSnapshot(prev);
+      playTone(380, 0.08, 'square', 0.04);
+      setDiceVisual(d1, d2, true);
+      await new Promise((r) => setTimeout(r, 820));
+
+      if (dist === sum && dist > 0) {
+        showToast(`${mover.token} ${mover.name}: ${d1}:${d2}`, 'info');
+        await animateStepByStep(mover, mover.pos, dist);
+      }
+
+      isAnimating = false;
+      animatingPlayerId = null;
+    }
+
+    function applyIncomingState(next) {
+      incomingQueue = incomingQueue.then(async () => {
+        const prev = shownState;
+        if (isRemoteRoll(prev, next)) await playRemoteRoll(prev, next);
+        syncScreens();
+      }).catch(() => {
+        isAnimating = false;
+        animatingPlayerId = null;
+        syncScreens();
+      });
+    }
+
     // ============ ХОД, КУБИКИ, ШАНС, ТЮРЬМА ============
     function resolveCellLanding(state, player, sum, fromChance = false) {
       const cell = BOARD_CELLS[player.pos];
@@ -3520,6 +3574,7 @@
       if (!isLocalMode && activePlayer.id !== myPlayerId) return;
 
       isAnimating = true;
+      animatingPlayerId = activePlayer.id;
       const d1 = 1 + Math.floor(Math.random() * 6);
       const d2 = 1 + Math.floor(Math.random() * 6);
       const sum = d1 + d2;
@@ -3552,12 +3607,14 @@
             addLog(state, `платит обязательный залог ${formatK(JAIL_FINE)} и выходит из тюрьмы`, { playerName: player.name, playerColor: player.color });
             if (handlePlayerBalanceCheck(state, player, null, 'end')) {
               isAnimating = false;
+              animatingPlayerId = null;
               await saveState(state);
               return;
             }
           } else {
             state.phase = 'end';
             isAnimating = false;
+            animatingPlayerId = null;
             await saveState(state);
             return;
           }
@@ -3573,6 +3630,7 @@
           showToast('Три дубля подряд — в тюрьму!', 'error');
           state.phase = 'end';
           isAnimating = false;
+          animatingPlayerId = null;
           await saveState(state);
           return;
         }
@@ -3596,6 +3654,7 @@
 
       resolveCellLanding(state, player, sum, false);
       isAnimating = false;
+      animatingPlayerId = null;
       await saveState(state);
     }
 
@@ -3662,15 +3721,15 @@
       $('buy-card-header').style.background = cell.color || '#334155';
       setText('buy-card-header', cell.name);
       setText('buy-card-city', cell.city || '');
-      setText('buy-card-price', `${formatK(cell.price)} (${formatMoney(cell.price)})`);
+      setText('buy-card-price', formatK(cell.price));
 
       let details = '';
       if (cell.type === 'rail') {
-        details = '<div><b>Транспорт:</b> 25к / 50к / 100к / 200к</div>' + buildTransportTableHtml(0, false);
+        details = `<div><b>Транспорт:</b> ${TRANSPORT_RENTS.map(formatK).join(' / ')}</div>` + buildTransportTableHtml(0, false);
       } else if (cell.type === 'util') {
-        details = '<div><b>1 объект:</b> сумма кубиков × 10 000 ₸</div><div><b>2 объекта:</b> сумма кубиков × 25 000 ₸</div>';
+        details = `<div><b>1 объект:</b> сумма кубиков × ${UTIL_MULT_ONE} ₸</div><div><b>2 объекта:</b> сумма кубиков × ${UTIL_MULT_TWO} ₸</div>`;
       } else {
-        details = `<div><b>Базовая аренда:</b> ${formatK(cell.rent)}</div><div><b>Монополия (×2):</b> ${formatK(cell.rent * 2)}</div><div><b>Филиал / дом:</b> ${formatK(cell.houseCost)}</div>`;
+        details = `<div><b>Базовая аренда:</b> ${formatK(cell.rents[0])}</div><div><b>Монополия (×2):</b> ${formatK(cell.rents[0] * 2)}</div><div><b>Филиал / дом:</b> ${formatK(cell.houseCost)}</div>`;
       }
       $('buy-card-details').innerHTML = details;
       $('btn-confirm-buy').disabled = player.money < cell.price;
@@ -3874,12 +3933,12 @@
 
       let html = '';
       if (cell.city) html += `<div><b>Город / Тип:</b> ${cell.city}</div>`;
-      if (cell.price) html += `<div><b>Цена покупки:</b> ${formatK(cell.price)} (${formatMoney(cell.price)})</div>`;
-      if (cell.type === 'start') html += `<div>Проход и попадание приносят <b>+${formatK(START_BONUS)} (${formatMoney(START_BONUS)})</b>.</div>`;
-      if (cell.type === 'tax') html += `<div><b>Налог:</b> −${formatK(cell.amount)} (${formatMoney(cell.amount)})</div>`;
+      if (cell.price) html += `<div><b>Цена покупки:</b> ${formatK(cell.price)}</div>`;
+      if (cell.type === 'start') html += `<div>Проход и попадание приносят <b>+${formatK(START_BONUS)}</b>.</div>`;
+      if (cell.type === 'tax') html += `<div><b>Налог:</b> −${formatK(cell.amount)}</div>`;
       if (cell.type === 'chance') html += '<div>Единая колода «Шанс» со случайными бонусами, штрафами и перемещениями.</div>';
-      if (cell.type === 'casino') html += '<div>Ставки 50к / 100к / 200к на Чёт/Нечёт (<b>×2</b>) или точное число 1–6 (<b>×3</b>).</div>';
-      if (cell.type === 'jail') html += '<div>Просто посещение — бесплатно. Если заключены — выход дублем или за 50к.</div>';
+      if (cell.type === 'casino') html += '<div>Ставки 500 / 1.000 / 2.000 ₸ на Чёт/Нечёт (<b>×2</b>) или точное число 1–6 (<b>×3</b>).</div>';
+      if (cell.type === 'jail') html += `<div>Просто посещение — бесплатно. Если заключены — выход дублем или за ${formatK(JAIL_FINE)}.</div>`;
       if (cell.type === 'gotojail') html += '<div>Немедленная отправка на клетку «Тюрьма».</div>';
 
       if (owner) {
@@ -3898,9 +3957,9 @@
       } else if (cell.type === 'util') {
         const uCount = owner ? getUtilCount(gameState, owner.id, true) : 0;
         html += `<div class="pt-1"><b>Коммуналка:</b> <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900 font-extrabold text-[11px]">${uCount}/2</span></div>`;
-        html += '<div>1 объект: сумма кубиков × 10 000 ₸</div><div>2 объекта: сумма кубиков × 25 000 ₸</div>';
-      } else if (cell.rent) {
-        html += `<div><b>Базовая аренда:</b> ${formatK(cell.rent)} (${formatMoney(cell.rent)})</div>`;
+        html += `<div>1 объект: сумма кубиков × ${UTIL_MULT_ONE} ₸</div><div>2 объекта: сумма кубиков × ${UTIL_MULT_TWO} ₸</div>`;
+      } else if (cell.rents) {
+        html += `<div><b>Базовая аренда:</b> ${formatK(cell.rents[0])}</div>`;
         if (owner) {
           const curRent = calculateRent(gameState, cell, owned, 7);
           html += `<div><b>Текущая аренда:</b> <span class="${owned.mortgaged ? 'text-rose-700' : 'text-emerald-700'} font-extrabold">${owned.mortgaged ? '0 ₸ (заложено)' : formatK(curRent)}</span></div>`;
@@ -4118,7 +4177,7 @@
               : isRail
                 ? `Аренда: ${formatK(TRANSPORT_RENTS[Math.max(0, railCount - 1)])}`
                 : isUtil
-                  ? `Аренда: сумма × ${utilCount >= 2 ? '25 000' : '10 000'} ₸`
+                  ? `Аренда: сумма × ${utilCount >= 2 ? UTIL_MULT_TWO : UTIL_MULT_ONE} ₸`
                   : `${cell.city} · Филиалов: ${prop.houses >= 5 ? 'Отель ★' : prop.houses}`
             }</div>
                 </div>
@@ -4614,7 +4673,7 @@
       const cell = BOARD_CELLS[auc.cellId];
       if (!bidder || !cell) return;
 
-      const minNext = auc.currentBid > 0 ? auc.currentBid + 10000 : 10000;
+      const minNext = auc.currentBid > 0 ? auc.currentBid + 100 : 100;
       const bid = Math.round(Number(amount) || 0);
       if (bid < minNext) {
         showToast(`Минимальная ставка: ${formatK(minNext)}`, 'warn');
@@ -4707,12 +4766,12 @@
       $('auc-cell-header').style.background = cell.color || '#334155';
       setText('auc-cell-header', cell.name);
       setText('auc-cell-city', cell.city || '');
-      setText('auc-cell-nominal', `${formatK(cell.price)} (${formatMoney(cell.price)})`);
+      setText('auc-cell-nominal', formatK(cell.price));
       setText('auc-cell-meta', cell.type === 'rail'
-        ? 'Транспорт: аренда 25к / 50к / 100к / 200к'
+        ? `Транспорт: аренда ${TRANSPORT_RENTS.map(formatK).join(' / ')}`
         : cell.type === 'util'
-          ? 'Коммуналка: сумма кубиков × 10 000 / × 25 000 ₸'
-          : `Базовая аренда: ${formatK(cell.rent)} · Монополия: ${formatK(cell.rent * 2)} · Филиал: ${formatK(cell.houseCost)}`);
+          ? `Коммуналка: сумма кубиков × ${UTIL_MULT_ONE} / × ${UTIL_MULT_TWO} ₸`
+          : `Базовая аренда: ${formatK(cell.rents[0])} · Монополия: ${formatK(cell.rents[0] * 2)} · Филиал: ${formatK(cell.houseCost)}`);
 
       setText('auc-current-bid', auc.currentBid > 0 ? formatK(auc.currentBid) : 'Нет ставок');
       const leader = auc.highestBidderId ? gameState.players.find((p) => p.id === auc.highestBidderId) : null;
@@ -4750,22 +4809,22 @@
       if (canAct && bidder) {
         controls.classList.remove('hidden');
         waitMsg.classList.add('hidden');
-        const minNext = auc.currentBid > 0 ? auc.currentBid + 10000 : 10000;
-        const plus50 = auc.currentBid > 0 ? auc.currentBid + 50000 : 50000;
-        const plus100 = auc.currentBid > 0 ? auc.currentBid + 100000 : 100000;
+        const minNext = auc.currentBid > 0 ? auc.currentBid + 100 : 100;
+        const plus50 = auc.currentBid > 0 ? auc.currentBid + 500 : 500;
+        const plus100 = auc.currentBid > 0 ? auc.currentBid + 1000 : 1000;
 
         const btnMin = $('btn-auc-min');
-        btnMin.textContent = auc.currentBid > 0 ? `+10к → ${formatK(minNext)}` : `Старт: ${formatK(minNext)}`;
+        btnMin.textContent = auc.currentBid > 0 ? `+100 → ${formatK(minNext)}` : `Старт: ${formatK(minNext)}`;
         btnMin.disabled = bidder.money < minNext;
         btnMin.onclick = () => placeAuctionBid(minNext);
 
         const btn50 = $('btn-auc-plus50');
-        btn50.textContent = auc.currentBid > 0 ? `+50к → ${formatK(plus50)}` : `${formatK(plus50)}`;
+        btn50.textContent = auc.currentBid > 0 ? `+500 → ${formatK(plus50)}` : `${formatK(plus50)}`;
         btn50.disabled = bidder.money < plus50;
         btn50.onclick = () => placeAuctionBid(plus50);
 
         const btn100 = $('btn-auc-plus100');
-        btn100.textContent = auc.currentBid > 0 ? `+100к → ${formatK(plus100)}` : `${formatK(plus100)}`;
+        btn100.textContent = auc.currentBid > 0 ? `+1.000 → ${formatK(plus100)}` : `${formatK(plus100)}`;
         btn100.disabled = bidder.money < plus100;
         btn100.onclick = () => placeAuctionBid(plus100);
 
@@ -4822,7 +4881,7 @@
         if (!isPeerHost || !gameState || gameState.players.length < 2) return;
         const nextState = JSON.parse(JSON.stringify(gameState));
         nextState.status = 'playing';
-        addLog(nextState, `Онлайн-игра началась! Игроков: ${nextState.players.length}. Круг (СТАРТ): +300к.`);
+        addLog(nextState, `Онлайн-игра началась! Игроков: ${nextState.players.length}. Круг (СТАРТ): ${formatK(START_BONUS)}.`);
         await saveState(nextState);
       };
 
@@ -4943,7 +5002,7 @@
 
       // Казино
       document.querySelectorAll('.casino-bet-btn').forEach((btn) => {
-        btn.onclick = () => { casinoBet = Number(btn.dataset.bet) || 50000; updateCasinoSelectionUI(); };
+        btn.onclick = () => { casinoBet = Number(btn.dataset.bet) || 500; updateCasinoSelectionUI(); };
       });
       document.querySelectorAll('.casino-pick-btn').forEach((btn) => {
         btn.onclick = () => { casinoPick = btn.dataset.pick; updateCasinoSelectionUI(); };
