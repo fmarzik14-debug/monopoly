@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -9,7 +10,8 @@
   <!-- Шрифт Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
   <!-- PeerJS для мультиплеера без регистрации и баз данных -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 
@@ -27,7 +29,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       min-height: 100%;
@@ -42,14 +45,17 @@
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: rgba(15, 23, 42, 0.35);
       border-radius: 9999px;
     }
+
     ::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.38);
       border-radius: 9999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(148, 163, 184, 0.6);
     }
@@ -57,7 +63,7 @@
     /* ============ ИГРОВОЕ ПОЛЕ 11x11 (MONOPOLY ONE) ============ */
     .board-shell {
       width: 100%;
-      max-width: min(calc(100vh - 24px), 840px);
+      max-width: min(calc(100vh - 16px), 980px);
       aspect-ratio: 1 / 1;
       margin: 0 auto;
     }
@@ -73,7 +79,7 @@
       background: var(--board-bg);
       border: 2px solid #353a4a;
       border-radius: 16px;
-      padding: clamp(10px, 1.8vw, 18px);
+      padding: clamp(4px, 0.6vw, 8px);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
     }
 
@@ -121,20 +127,36 @@
       position: absolute;
       pointer-events: none;
     }
+
     .side-top .color-bar {
-      bottom: 0; left: 0; right: 0; height: 22%;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22%;
       border-radius: 0 0 4px 4px;
     }
+
     .side-bottom .color-bar {
-      top: 0; left: 0; right: 0; height: 22%;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22%;
       border-radius: 4px 4px 0 0;
     }
+
     .side-left .color-bar {
-      top: 0; bottom: 0; right: 0; width: 22%;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 22%;
       border-radius: 0 4px 4px 0;
     }
+
     .side-right .color-bar {
-      top: 0; bottom: 0; left: 0; width: 22%;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 22%;
       border-radius: 4px 0 0 4px;
     }
 
@@ -148,17 +170,29 @@
       text-align: center;
       font-weight: 800;
       color: #0f172a;
-      font-size: clamp(4.6px, 0.72vw, 8.6px);
+      font-size: clamp(5px, 0.86vw, 10px);
       line-height: 1.08;
       word-break: break-word;
       overflow-wrap: anywhere;
       pointer-events: none;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
     }
-    .side-top .cell-name { padding: 14% 2px 26% 2px; }
-    .side-bottom .cell-name { padding: 26% 2px 16% 2px; }
-    .side-left .cell-name { padding: 2px 26% 2px 12%; }
-    .side-right .cell-name { padding: 2px 12% 2px 26%; }
+
+    .side-top .cell-name {
+      padding: 14% 2px 26% 2px;
+    }
+
+    .side-bottom .cell-name {
+      padding: 26% 2px 16% 2px;
+    }
+
+    .side-left .cell-name {
+      padding: 2px 26% 2px 12%;
+    }
+
+    .side-right .cell-name {
+      padding: 2px 12% 2px 26%;
+    }
 
     /* Для транспорта, коммуналок, шанса и налогов (без полосы цвета) */
     .cell-special-body {
@@ -171,10 +205,22 @@
       gap: 1px;
       pointer-events: none;
     }
-    .side-top .cell-special-body { padding: 16% 2px 6% 2px; }
-    .side-bottom .cell-special-body { padding: 6% 2px 18% 2px; }
-    .side-left .cell-special-body { padding: 2px 6% 2px 14%; }
-    .side-right .cell-special-body { padding: 2px 14% 2px 6%; }
+
+    .side-top .cell-special-body {
+      padding: 16% 2px 6% 2px;
+    }
+
+    .side-bottom .cell-special-body {
+      padding: 6% 2px 18% 2px;
+    }
+
+    .side-left .cell-special-body {
+      padding: 2px 6% 2px 14%;
+    }
+
+    .side-right .cell-special-body {
+      padding: 2px 14% 2px 6%;
+    }
 
     .cell-special-body .cell-name {
       flex: 0 1 auto;
@@ -197,21 +243,25 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
       pointer-events: none;
     }
+
     .side-top .edge-rent-pill {
       top: -8px;
       left: 50%;
       transform: translateX(-50%);
     }
+
     .side-bottom .edge-rent-pill {
       bottom: -8px;
       left: 50%;
       transform: translateX(-50%);
     }
+
     .side-left .edge-rent-pill {
       left: -8px;
       top: 50%;
       transform: translateY(-50%) rotate(-90deg);
     }
+
     .side-right .edge-rent-pill {
       right: -8px;
       top: 50%;
@@ -235,13 +285,30 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
       pointer-events: none;
     }
+
     .owner-badge.visible {
       display: flex;
     }
-    .side-top .owner-badge { bottom: 2px; left: 2px; }
-    .side-bottom .owner-badge { top: 2px; right: 2px; }
-    .side-left .owner-badge { top: 2px; right: 2px; }
-    .side-right .owner-badge { top: 2px; left: 2px; }
+
+    .side-top .owner-badge {
+      bottom: 2px;
+      left: 2px;
+    }
+
+    .side-bottom .owner-badge {
+      top: 2px;
+      right: 2px;
+    }
+
+    .side-left .owner-badge {
+      top: 2px;
+      right: 2px;
+    }
+
+    .side-right .owner-badge {
+      top: 2px;
+      left: 2px;
+    }
 
     /* Звёздочки филиалов / отеля */
     .stars-layer {
@@ -254,16 +321,39 @@
       pointer-events: none;
       line-height: 1;
     }
-    .side-top .stars-layer { bottom: 2px; left: 0; right: 0; }
-    .side-bottom .stars-layer { top: 2px; left: 0; right: 0; }
-    .side-left .stars-layer { right: 2px; top: 0; bottom: 0; flex-direction: column; }
-    .side-right .stars-layer { left: 2px; top: 0; bottom: 0; flex-direction: column; }
+
+    .side-top .stars-layer {
+      bottom: 2px;
+      left: 0;
+      right: 0;
+    }
+
+    .side-bottom .stars-layer {
+      top: 2px;
+      left: 0;
+      right: 0;
+    }
+
+    .side-left .stars-layer {
+      right: 2px;
+      top: 0;
+      bottom: 0;
+      flex-direction: column;
+    }
+
+    .side-right .stars-layer {
+      left: 2px;
+      top: 0;
+      bottom: 0;
+      flex-direction: column;
+    }
 
     .star-branch {
       color: #ffffff;
       font-size: clamp(6px, 0.9vw, 10px);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
+
     .star-hotel {
       color: #fde047;
       font-size: clamp(9px, 1.35vw, 15px);
@@ -276,18 +366,22 @@
       text-align: center;
       border: 1.5px solid rgba(255, 255, 255, 0.25);
     }
+
     .corner-start {
       background: linear-gradient(135deg, #06b6d4 0%, #10b981 55%, #059669 100%);
       color: #ffffff;
     }
+
     .corner-jail {
       background: linear-gradient(135deg, #334155 0%, #475569 49%, #f8fafc 50%, #cbd5e1 100%);
       color: #0f172a;
     }
+
     .corner-casino {
       background: linear-gradient(135deg, #581c87 0%, #7e22ce 50%, #d97706 100%);
       color: #fef08a;
     }
+
     .corner-gotojail {
       background: linear-gradient(135deg, #dc2626 0%, #991b1b 50%, #1d4ed8 100%);
       color: #ffffff;
@@ -298,6 +392,7 @@
       background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
       border: 1px solid #facc15;
     }
+
     .cell-tax {
       background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%);
       border: 1px solid #fb7185;
@@ -316,6 +411,7 @@
       pointer-events: none;
       padding: 2px;
     }
+
     .token-piece {
       width: clamp(13px, 2vw, 22px);
       height: clamp(13px, 2vw, 22px);
@@ -328,13 +424,23 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
       transition: transform 0.16s ease;
     }
+
     .token-hop {
       animation: tokenHopAnim 0.22s ease;
     }
+
     @keyframes tokenHopAnim {
-      0% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.38) translateY(-6px); }
-      100% { transform: scale(1) translateY(0); }
+      0% {
+        transform: scale(1) translateY(0);
+      }
+
+      50% {
+        transform: scale(1.38) translateY(-6px);
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+      }
     }
 
     /* Центральная панель Monopoly One (#2c2f3a) */
@@ -346,7 +452,7 @@
       background: var(--bg-panel);
       border: 1px solid #3c4154;
       border-radius: 10px;
-      padding: clamp(6px, 1.3vw, 14px);
+      padding: clamp(4px, 0.7vw, 8px);
       min-width: 0;
       min-height: 0;
       overflow: hidden;
@@ -365,10 +471,36 @@
       align-items: center;
       justify-content: center;
     }
-    .dir-top { top: 2px; left: 50%; transform: translateX(-50%); gap: 1.4rem; }
-    .dir-bottom { bottom: 2px; left: 50%; transform: translateX(-50%); gap: 1.4rem; }
-    .dir-left { left: 3px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 1rem; }
-    .dir-right { right: 3px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 1rem; }
+
+    .dir-top {
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: 1.4rem;
+    }
+
+    .dir-bottom {
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: 1.4rem;
+    }
+
+    .dir-left {
+      left: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .dir-right {
+      right: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+      gap: 1rem;
+    }
 
     /* ============ 3D КУБИКИ (MONOPOLY ONE) ============ */
     .dice-scene {
@@ -377,22 +509,14 @@
       perspective: 260px;
       flex-shrink: 0;
     }
+
     .dice-cube {
       width: 100%;
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.22, 1.28, 0.36, 1);
     }
-    .dice-cube.rolling {
-      animation: diceRollBounce 0.72s ease-in-out;
-    }
-    @keyframes diceRollBounce {
-      0% { transform: translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
-      35% { transform: translateY(-16px) rotateX(360deg) rotateY(220deg) rotateZ(45deg) scale(1.12); }
-      70% { transform: translateY(3px) rotateX(580deg) rotateY(420deg) rotateZ(-20deg) scale(0.95); }
-      100% { transform: translateY(0) rotateX(720deg) rotateY(540deg) rotateZ(0deg) scale(1); }
-    }
+
     .dice-face {
       position: absolute;
       inset: 0;
@@ -407,6 +531,7 @@
       backface-visibility: hidden;
       box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.9), inset 0 -2px 5px rgba(15, 23, 42, 0.22);
     }
+
     .dice-pip {
       border-radius: 9999px;
       background: #0f172a;
@@ -415,17 +540,25 @@
       height: 100%;
       opacity: 0;
     }
-    .dice-pip.on { opacity: 1; }
-    .dice-face.f1 .dice-pip.on { background: #dc2626; }
+
+    .dice-pip.on {
+      opacity: 1;
+    }
+
+    .dice-face.f1 .dice-pip.on {
+      background: #dc2626;
+    }
 
     /* ============ ЗАЛОГ УЛИЦ (MONOPOLY ONE) ============ */
     .cell.is-mortgaged {
       filter: grayscale(0.5) brightness(0.82);
     }
+
     .cell.is-mortgaged .color-bar {
       filter: grayscale(0.65);
       opacity: 0.7;
     }
+
     .mortgage-lock-badge {
       position: absolute;
       bottom: 2px;
@@ -445,9 +578,11 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
       pointer-events: none;
     }
+
     .mortgage-lock-badge.visible {
       display: inline-flex;
     }
+
     .side-bottom .mortgage-lock-badge {
       bottom: auto;
       top: 2px;
@@ -463,6 +598,7 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 32px rgba(56, 189, 248, 0.16);
       color: #f1f5f9;
     }
+
     .trade-prop-item {
       display: flex;
       align-items: center;
@@ -474,18 +610,22 @@
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
+
     .trade-prop-item:hover:not(.locked) {
       border-color: #64748b;
       background: #212533;
     }
+
     .trade-prop-item.selected {
       border-color: #38bdf8;
       background: rgba(56, 189, 248, 0.15);
     }
+
     .trade-prop-item.locked {
       opacity: 0.48;
       cursor: not-allowed;
     }
+
     input[type="range"].trade-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -495,6 +635,7 @@
       background: #1a1d26;
       outline: none;
     }
+
     input[type="range"].trade-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -505,12 +646,21 @@
       border: 2px solid #ffffff;
       cursor: pointer;
     }
+
     .trade-banner-pulse {
       animation: tradeGlow 1.6s ease-in-out infinite;
     }
+
     @keyframes tradeGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.48); }
-      50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.48);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(56, 189, 248, 0);
+      }
     }
 
     /* ============ АУКЦИОН И ДОЛГ ============ */
@@ -521,31 +671,58 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82), 0 0 32px rgba(245, 158, 11, 0.18);
       color: #f1f5f9;
     }
+
     .auction-pulse {
       animation: auctionGlow 1.5s ease-in-out infinite;
     }
+
     @keyframes auctionGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
-      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+      }
     }
+
     .debt-pulse {
       animation: debtGlow 1.4s ease-in-out infinite;
     }
+
     @keyframes debtGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
-      50% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(244, 63, 94, 0);
+      }
     }
 
     /* Всплывающее уведомление */
     #toast-container {
       pointer-events: none;
     }
+
     .toast-item {
       animation: toastSlide 0.25s ease;
     }
+
     @keyframes toastSlide {
-      from { opacity: 0; transform: translateY(-10px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     /* ============ ЭКРАНЫ ПОБЕДЫ, ПОРАЖЕНИЯ И БАНКРОТСТВА ============ */
@@ -554,25 +731,45 @@
       border: 2px solid #fbbf24;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 48px rgba(251, 191, 36, 0.28);
     }
+
     .end-card-defeat {
       background: radial-gradient(circle at top, #331d25 0%, #1b1d26 68%);
       border: 2px solid #f43f5e;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 48px rgba(244, 63, 94, 0.25);
     }
+
     .end-icon-float {
       animation: endIconFloat 2.4s ease-in-out infinite;
     }
+
     @keyframes endIconFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-7px) scale(1.06); }
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-7px) scale(1.06);
+      }
     }
+
     .end-pop-in {
       animation: endPopIn 0.38s cubic-bezier(0.22, 1.32, 0.36, 1);
     }
+
     @keyframes endPopIn {
-      0% { opacity: 0; transform: scale(0.84) translateY(20px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      0% {
+        opacity: 0;
+        transform: scale(0.84) translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
+
     .bankrupt-stamp {
       display: inline-block;
       padding: 4px 18px;
@@ -586,10 +783,22 @@
       box-shadow: 0 0 18px rgba(244, 63, 94, 0.35), inset 0 0 10px rgba(244, 63, 94, 0.2);
       animation: stampSlam 0.42s cubic-bezier(0.18, 1.4, 0.32, 1);
     }
+
     @keyframes stampSlam {
-      0% { opacity: 0; transform: rotate(-18deg) scale(2.1); }
-      70% { opacity: 1; transform: rotate(-5deg) scale(0.94); }
-      100% { opacity: 1; transform: rotate(-7deg) scale(1); }
+      0% {
+        opacity: 0;
+        transform: rotate(-18deg) scale(2.1);
+      }
+
+      70% {
+        opacity: 1;
+        transform: rotate(-5deg) scale(0.94);
+      }
+
+      100% {
+        opacity: 1;
+        transform: rotate(-7deg) scale(1);
+      }
     }
   </style>
 </head>
@@ -597,13 +806,15 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- ========== КОНТЕЙНЕР УВЕДОМЛЕНИЙ (TOAST) ========== -->
-  <div id="toast-container" class="fixed top-3 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 w-[92vw] max-w-sm"></div>
+  <div id="toast-container"
+    class="fixed top-3 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 w-[92vw] max-w-sm"></div>
 
   <!-- ========== ЭКРАН 1: ЛОББИ ========== -->
   <div id="screen-lobby" class="min-h-screen flex items-center justify-center p-3 sm:p-6">
     <div class="w-full max-w-xl bg-[#242834] border border-[#3a3f50] rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
       <div class="text-center space-y-1.5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
           🎲 Онлайн-игра 2–6 игроков · Поле 11×11
         </div>
         <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
@@ -623,12 +834,14 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Выберите фишку</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Выберите
+            фишку</label>
           <div id="token-picker" class="grid grid-cols-6 sm:grid-cols-8 gap-1.5"></div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Цвет игрока (12 цветов)</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Цвет игрока (12
+            цветов)</label>
           <div id="online-color-picker" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5"></div>
         </div>
       </div>
@@ -669,7 +882,8 @@
       <div class="bg-[#1a1d26] border border-[#353a4a] rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-extrabold text-amber-300">👥 Игра за одним экраном (2–6)</span>
-          <select id="select-local-count" class="px-2.5 py-1 rounded-lg bg-[#262a36] border border-[#3d4357] text-white text-xs font-bold focus:outline-none">
+          <select id="select-local-count"
+            class="px-2.5 py-1 rounded-lg bg-[#262a36] border border-[#3d4357] text-white text-xs font-bold focus:outline-none">
             <option value="2" selected>2 игрока</option>
             <option value="3">3 игрока</option>
             <option value="4">4 игрока</option>
@@ -805,19 +1019,25 @@
               <div class="dir-arrow dir-right"><span>↓</span><span>↓</span><span>↓</span></div>
 
               <!-- Верхняя строка статуса и 3D-кубиков -->
-              <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-2 mb-1.5 border-b border-[#3c4154]">
+              <div
+                class="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-2 mb-1.5 border-b border-[#3c4154]">
                 <div class="min-w-0 flex-1">
                   <div id="center-turn-banner" class="text-[11px] sm:text-sm font-black text-white truncate">—</div>
                   <div class="flex items-center gap-1.5 mt-0.5">
                     <span class="text-[9px] sm:text-[10px] font-bold text-slate-400">СТАРТ: +300к</span>
-                    <span id="double-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider">ДУБЛЬ!</span>
+                    <span id="double-badge"
+                      class="hidden px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider">ДУБЛЬ!</span>
                   </div>
                 </div>
 
                 <!-- 3D Кубики -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                  <div class="dice-scene"><div id="die-1" class="dice-cube"></div></div>
-                  <div class="dice-scene"><div id="die-2" class="dice-cube"></div></div>
+                  <div class="dice-scene">
+                    <div id="die-1" class="dice-cube"></div>
+                  </div>
+                  <div class="dice-scene">
+                    <div id="die-2" class="dice-cube"></div>
+                  </div>
                 </div>
 
                 <!-- Основные кнопки хода (десктоп / планшет) -->
@@ -842,18 +1062,29 @@
               </div>
 
               <!-- Статус-баннеры: долг, аукцион, договор, казино -->
-              <div id="debt-status-banner" class="hidden my-1 z-10 px-2.5 py-1.5 rounded-lg border border-rose-400/70 bg-rose-500/20 text-rose-100 text-[10px] sm:text-[11px] font-bold flex flex-wrap items-center justify-between gap-2 debt-pulse"></div>
-              <div id="auction-status-banner" class="hidden my-1 z-10 px-2.5 py-1.5 rounded-lg border border-amber-400/70 bg-amber-500/20 text-amber-100 text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2 auction-pulse"></div>
-              <div id="trade-status-banner" class="hidden my-1 z-10 px-2.5 py-1.5 rounded-lg border border-sky-400/60 bg-sky-500/20 text-sky-100 text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2"></div>
-              <div id="casino-status-banner" class="hidden my-1 z-10 px-2.5 py-1.5 rounded-lg border border-purple-400/70 bg-purple-600/25 text-purple-100 text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2"></div>
+              <div id="debt-status-banner"
+                class="hidden my-1 z-10 px-2.5 py-1.5 rounded-lg border border-rose-400/70 bg-rose-500/20 text-rose-100 text-[10px] sm:text-[11px] font-bold flex flex-wrap items-center justify-between gap-2 debt-pulse">
+              </div>
+              <div id="auction-status-banner"
+                class="hidden my-1 z-10 px-2.5 py-1.5 rounded-lg border border-amber-400/70 bg-amber-500/20 text-amber-100 text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2 auction-pulse">
+              </div>
+              <div id="trade-status-banner"
+                class="hidden my-1 z-10 px-2.5 py-1.5 rounded-lg border border-sky-400/60 bg-sky-500/20 text-sky-100 text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2">
+              </div>
+              <div id="casino-status-banner"
+                class="hidden my-1 z-10 px-2.5 py-1.5 rounded-lg border border-purple-400/70 bg-purple-600/25 text-purple-100 text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2">
+              </div>
 
               <!-- Живой лог событий -->
-              <div id="game-log" class="relative z-10 flex-1 min-h-0 overflow-y-auto space-y-1 pr-1 text-[9.5px] sm:text-[11.5px] leading-snug"></div>
+              <div id="game-log"
+                class="relative z-10 flex-1 min-h-0 overflow-y-auto space-y-1 pr-1 text-[8px] sm:text-[9.5px] leading-snug">
+              </div>
 
               <!-- Чат внизу центральной панели -->
-              <form id="chat-form" class="relative z-10 mt-1.5 pt-1.5 border-t border-[#3c4154] flex items-center gap-1.5">
+              <form id="chat-form"
+                class="relative z-10 mt-1.5 pt-1.5 border-t border-[#3c4154] flex items-center gap-1.5">
                 <input id="chat-input" type="text" maxlength="160" placeholder="Введите сообщение"
-                  class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#1d2029] border border-[#3f4558] text-white text-[10px] sm:text-xs focus:outline-none focus:border-sky-400" />
+                  class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-[#1d2029] border border-[#3f4558] text-white text-[9px] sm:text-[10px] focus:outline-none focus:border-sky-400" />
                 <button type="submit"
                   class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/45 border border-sky-400/45 text-sky-200 font-black text-[10px] sm:text-xs transition">
                   ➤
@@ -887,13 +1118,15 @@
   </div>
 
   <!-- ========== МОДАЛКА: ПОКУПКА УЛИЦЫ ========== -->
-  <div id="modal-buy" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+  <div id="modal-buy"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
       <div id="buy-card-header" class="px-5 py-4 text-white font-black text-lg text-center">Улица</div>
       <div class="p-5 space-y-3 text-center">
         <div id="buy-card-city" class="text-[11px] font-bold uppercase tracking-wider text-slate-500"></div>
         <div id="buy-card-price" class="text-2xl font-black text-slate-900"></div>
-        <div id="buy-card-details" class="text-xs text-slate-600 space-y-1 bg-slate-100 rounded-2xl p-3 text-left"></div>
+        <div id="buy-card-details" class="text-xs text-slate-600 space-y-1 bg-slate-100 rounded-2xl p-3 text-left">
+        </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button id="btn-confirm-buy" type="button"
             class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-sm transition active:scale-95">
@@ -909,11 +1142,13 @@
   </div>
 
   <!-- ========== МОДАЛКА: ИНФОРМАЦИЯ О КЛЕТКЕ ========== -->
-  <div id="modal-cell-info" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+  <div id="modal-cell-info"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl overflow-hidden shadow-2xl">
       <div class="relative px-5 py-4 text-white flex items-center justify-between" id="info-card-header">
         <h3 id="info-card-title" class="font-black text-base pr-6">Клетка</h3>
-        <button id="btn-close-cell-info" type="button" class="w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white font-black text-xs">✕</button>
+        <button id="btn-close-cell-info" type="button"
+          class="w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white font-black text-xs">✕</button>
       </div>
       <div class="p-5 space-y-3">
         <div id="info-card-body" class="text-xs text-slate-700 space-y-1.5 leading-relaxed"></div>
@@ -923,50 +1158,71 @@
   </div>
 
   <!-- ========== МОДАЛКА: МОИ УЛИЦЫ ========== -->
-  <div id="modal-assets" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-lg max-h-[88vh] flex flex-col bg-[#242834] border border-[#3a3f50] rounded-3xl overflow-hidden shadow-2xl">
+  <div id="modal-assets"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div
+      class="w-full max-w-lg max-h-[88vh] flex flex-col bg-[#242834] border border-[#3a3f50] rounded-3xl overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 bg-[#1a1d26] border-b border-[#3a3f50] flex items-center justify-between">
         <h3 class="font-black text-white text-base">🏢 Мои улицы и залог</h3>
-        <button id="btn-close-assets" type="button" class="w-8 h-8 rounded-full bg-[#2f3445] text-slate-200 font-black text-xs">✕</button>
+        <button id="btn-close-assets" type="button"
+          class="w-8 h-8 rounded-full bg-[#2f3445] text-slate-200 font-black text-xs">✕</button>
       </div>
       <div id="assets-list" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
     </div>
   </div>
 
   <!-- ========== МОДАЛКА: КАЗИНО / ДЖЕКПОТ ========== -->
-  <div id="modal-casino" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-sm bg-gradient-to-b from-[#2e1065] to-[#1e1b2e] border-2 border-amber-400 rounded-3xl overflow-hidden shadow-2xl">
+  <div id="modal-casino"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div
+      class="w-full max-w-sm bg-gradient-to-b from-[#2e1065] to-[#1e1b2e] border-2 border-amber-400 rounded-3xl overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 bg-black/30 border-b border-amber-400/30 flex items-center justify-between">
         <h3 class="font-black text-amber-300 text-base">🎰 Казино / Джекпот</h3>
-        <button id="btn-minimize-casino" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold">Свернуть</button>
+        <button id="btn-minimize-casino" type="button"
+          class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold">Свернуть</button>
       </div>
       <div class="p-5 space-y-4">
         <div class="space-y-1.5">
           <div class="text-[11px] font-bold uppercase text-purple-200">1. Размер ставки</div>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-bet="50000" class="casino-bet-btn py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">50к</button>
-            <button type="button" data-bet="100000" class="casino-bet-btn py-2 rounded-xl bg-[#34264f] border border-purple-400/40 text-white font-black text-xs">100к</button>
-            <button type="button" data-bet="200000" class="casino-bet-btn py-2 rounded-xl bg-[#34264f] border border-purple-400/40 text-white font-black text-xs">200к</button>
+            <button type="button" data-bet="50000"
+              class="casino-bet-btn py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">50к</button>
+            <button type="button" data-bet="100000"
+              class="casino-bet-btn py-2 rounded-xl bg-[#34264f] border border-purple-400/40 text-white font-black text-xs">100к</button>
+            <button type="button" data-bet="200000"
+              class="casino-bet-btn py-2 rounded-xl bg-[#34264f] border border-purple-400/40 text-white font-black text-xs">200к</button>
           </div>
         </div>
 
         <div class="space-y-1.5">
           <div class="text-[11px] font-bold uppercase text-purple-200">2. Исход (Чёт/Нечёт ×2, число ×3)</div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-pick="even" class="casino-pick-btn py-2 rounded-xl bg-purple-600 text-white font-black text-xs border-2 border-amber-300">Чёт (×2)</button>
-            <button type="button" data-pick="odd" class="casino-pick-btn py-2 rounded-xl bg-[#34264f] text-white font-black text-xs border border-purple-400/40">Нечёт (×2)</button>
+            <button type="button" data-pick="even"
+              class="casino-pick-btn py-2 rounded-xl bg-purple-600 text-white font-black text-xs border-2 border-amber-300">Чёт
+              (×2)</button>
+            <button type="button" data-pick="odd"
+              class="casino-pick-btn py-2 rounded-xl bg-[#34264f] text-white font-black text-xs border border-purple-400/40">Нечёт
+              (×2)</button>
           </div>
           <div class="grid grid-cols-6 gap-1.5 pt-1">
-            <button type="button" data-pick="1" class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">1</button>
-            <button type="button" data-pick="2" class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">2</button>
-            <button type="button" data-pick="3" class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">3</button>
-            <button type="button" data-pick="4" class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">4</button>
-            <button type="button" data-pick="5" class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">5</button>
-            <button type="button" data-pick="6" class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">6</button>
+            <button type="button" data-pick="1"
+              class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">1</button>
+            <button type="button" data-pick="2"
+              class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">2</button>
+            <button type="button" data-pick="3"
+              class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">3</button>
+            <button type="button" data-pick="4"
+              class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">4</button>
+            <button type="button" data-pick="5"
+              class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">5</button>
+            <button type="button" data-pick="6"
+              class="casino-pick-btn py-1.5 rounded-lg bg-[#34264f] text-white font-black text-xs border border-purple-400/40">6</button>
           </div>
         </div>
 
-        <div id="casino-result-box" class="hidden p-3 rounded-xl bg-black/40 border border-amber-400/50 text-center text-sm font-black text-amber-200"></div>
+        <div id="casino-result-box"
+          class="hidden p-3 rounded-xl bg-black/40 border border-amber-400/50 text-center text-sm font-black text-amber-200">
+        </div>
 
         <div class="grid grid-cols-2 gap-2">
           <button id="btn-casino-spin" type="button"
@@ -983,11 +1239,14 @@
   </div>
 
   <!-- ========== МОДАЛКА: АУКЦИОН ========== -->
-  <div id="modal-auction" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+  <div id="modal-auction"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="w-full max-w-md max-h-[92vh] flex flex-col auction-modal-card overflow-hidden">
       <div class="px-4 py-3 bg-[#232630] border-b border-[#3b3f4f] flex items-center justify-between gap-2">
         <div class="font-black text-amber-300 text-sm sm:text-base uppercase tracking-tight">🔨 Аукцион</div>
-        <button id="btn-minimize-auction" type="button" class="px-2.5 py-1 rounded-lg bg-[#2f3445] hover:bg-[#3d445b] text-slate-200 text-[10px] font-bold">К полю</button>
+        <button id="btn-minimize-auction" type="button"
+          class="px-2.5 py-1 rounded-lg bg-[#2f3445] hover:bg-[#3d445b] text-slate-200 text-[10px] font-bold">К
+          полю</button>
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-3">
@@ -1013,21 +1272,28 @@
 
         <div id="auc-participants-list" class="flex flex-wrap gap-1.5"></div>
 
-        <div id="auc-turn-banner" class="px-3 py-2 rounded-xl bg-[#1a1d26] border-l-4 text-xs font-extrabold text-white">—</div>
+        <div id="auc-turn-banner"
+          class="px-3 py-2 rounded-xl bg-[#1a1d26] border-l-4 text-xs font-extrabold text-white">—</div>
 
         <div id="auc-controls" class="space-y-2">
           <div class="grid grid-cols-2 gap-1.5">
-            <button id="btn-auc-min" type="button" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-35 text-slate-950 font-black text-xs">+10к</button>
-            <button id="btn-auc-plus50" type="button" class="py-2 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-35 text-slate-950 font-black text-xs">+50к</button>
-            <button id="btn-auc-plus100" type="button" class="py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-35 text-white font-black text-xs">+100к</button>
-            <button id="btn-auc-nominal" type="button" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-35 text-slate-950 font-black text-xs">Номинал</button>
+            <button id="btn-auc-min" type="button"
+              class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-35 text-slate-950 font-black text-xs">+10к</button>
+            <button id="btn-auc-plus50" type="button"
+              class="py-2 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-35 text-slate-950 font-black text-xs">+50к</button>
+            <button id="btn-auc-plus100" type="button"
+              class="py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-35 text-white font-black text-xs">+100к</button>
+            <button id="btn-auc-nominal" type="button"
+              class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-35 text-slate-950 font-black text-xs">Номинал</button>
           </div>
           <div class="flex gap-1.5">
             <input id="auc-custom-input" type="number" step="10000" min="10000" placeholder="Своя ставка"
               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#1a1d26] border border-[#3b3f4f] text-white font-bold text-xs focus:outline-none focus:border-amber-400" />
-            <button id="btn-auc-custom" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/50 disabled:opacity-35 text-amber-200 font-black text-xs">Ставка</button>
+            <button id="btn-auc-custom" type="button"
+              class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/50 disabled:opacity-35 text-amber-200 font-black text-xs">Ставка</button>
           </div>
-          <button id="btn-auc-pass" type="button" class="w-full py-2.5 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-white font-extrabold text-xs">
+          <button id="btn-auc-pass" type="button"
+            class="w-full py-2.5 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-white font-extrabold text-xs">
             Пас (выйти из торгов)
           </button>
         </div>
@@ -1038,53 +1304,71 @@
   </div>
 
   <!-- ========== МОДАЛКА: ПАМЯТКА / ПРАВИЛА ========== -->
-  <div id="modal-rules" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-md max-h-[85vh] flex flex-col bg-[#242834] border border-[#3a3f50] rounded-3xl overflow-hidden shadow-2xl">
+  <div id="modal-rules"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div
+      class="w-full max-w-md max-h-[85vh] flex flex-col bg-[#242834] border border-[#3a3f50] rounded-3xl overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 bg-[#1a1d26] border-b border-[#3a3f50] flex items-center justify-between">
         <h3 class="font-black text-white text-base">📖 Правила игры</h3>
-        <button id="btn-close-rules" type="button" class="w-8 h-8 rounded-full bg-[#2f3445] text-slate-200 font-black text-xs">✕</button>
+        <button id="btn-close-rules" type="button"
+          class="w-8 h-8 rounded-full bg-[#2f3445] text-slate-200 font-black text-xs">✕</button>
       </div>
       <ul class="p-5 overflow-y-auto space-y-2.5 text-xs text-slate-200 leading-relaxed list-disc pl-8">
-        <li><b>Поле 11×11 (40 клеток):</b> движение по часовой стрелке: <b>СТАРТ</b> (слева сверху) → <b>Тюрьма / Визит</b> (справа сверху) → <b>Казино / Джекпот</b> (справа снизу) → <b>В тюрьму!</b> (слева снизу).</li>
+        <li><b>Поле 11×11 (40 клеток):</b> движение по часовой стрелке: <b>СТАРТ</b> (слева сверху) → <b>Тюрьма /
+            Визит</b> (справа сверху) → <b>Казино / Джекпот</b> (справа снизу) → <b>В тюрьму!</b> (слева снизу).</li>
         <li><b>Поле «СТАРТ»:</b> за каждый проход круга и попадание выдаётся <b>+300 000 ₸ (300к)</b>.</li>
         <li><b>Дубли:</b> выпал дубль — бросаете ещё раз! Три дубля подряд отправляют в тюрьму.</li>
-        <li><b>Транспорт (4 объекта):</b> все стоят по <b>200к</b>. Аренда: <b>25к / 50к / 100к / 200к</b> (считаются только незаложенные).</li>
-        <li><b>Коммунальные (Горсвет, Водоканал):</b> аренда <b>сумма кубиков × 10 000 ₸</b> (за 1) и <b>× 25 000 ₸</b> (за 2).</li>
-        <li><b>Строительство филиалов:</b> разрешено только если собраны <b>все улицы этого цвета</b> и ни одна из них не заложена.</li>
-        <li><b>Торговый договор (⇄):</b> обмен улицами и деньгами в любой момент. Если на улице или в её цветовой группе есть филиалы, сначала продайте их.</li>
-        <li><b>Залог улиц (🔒):</b> если в цветовой группе нет филиалов, улицу можно заложить в банк за <b>50%</b> цены (срок — <b>15 ходов</b>). Аренда на заложенном поле <b>0 ₸</b>, выкуп стоит <b>55%</b>. Не выкупленное вовремя поле возвращается в банк!</li>
-        <li><b>Аукцион (🔨):</b> при отказе от покупки поле выставляется на торги для остальных игроков (старт с <b>10к</b>, шаг <b>+10к / +50к / +100к</b> или своя сумма).</li>
+        <li><b>Транспорт (4 объекта):</b> все стоят по <b>200к</b>. Аренда: <b>25к / 50к / 100к / 200к</b> (считаются
+          только незаложенные).</li>
+        <li><b>Коммунальные (Горсвет, Водоканал):</b> аренда <b>сумма кубиков × 10 000 ₸</b> (за 1) и <b>× 25 000 ₸</b>
+          (за 2).</li>
+        <li><b>Строительство филиалов:</b> разрешено только если собраны <b>все улицы этого цвета</b> и ни одна из них
+          не заложена.</li>
+        <li><b>Торговый договор (⇄):</b> обмен улицами и деньгами в любой момент. Если на улице или в её цветовой группе
+          есть филиалы, сначала продайте их.</li>
+        <li><b>Залог улиц (🔒):</b> если в цветовой группе нет филиалов, улицу можно заложить в банк за <b>50%</b> цены
+          (срок — <b>15 ходов</b>). Аренда на заложенном поле <b>0 ₸</b>, выкуп стоит <b>55%</b>. Не выкупленное вовремя
+          поле возвращается в банк!</li>
+        <li><b>Аукцион (🔨):</b> при отказе от покупки поле выставляется на торги для остальных игроков (старт с
+          <b>10к</b>, шаг <b>+10к / +50к / +100к</b> или своя сумма).
+        </li>
         <li><b>Подсветка владений:</b> нажмите на карточку любого игрока слева, чтобы подсветить все его поля!</li>
       </ul>
     </div>
   </div>
 
   <!-- ========== МОДАЛКА: СОЗДАНИЕ ТОРГОВОГО ДОГОВОРА ========== -->
-  <div id="modal-trade-compose" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+  <div id="modal-trade-compose"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="w-full max-w-2xl max-h-[92vh] flex flex-col trade-modal-card overflow-hidden">
       <div class="px-4 py-3 bg-[#232630] border-b border-[#3b3f4f] flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="text-sky-400 font-black text-lg">⇄</span>
           <h3 class="font-black text-white text-sm sm:text-base uppercase tracking-tight">Торговый договор</h3>
         </div>
-        <button id="btn-close-trade-compose" type="button" class="w-8 h-8 rounded-full bg-[#2f3445] hover:bg-[#3d445b] text-slate-200 font-black text-xs">✕</button>
+        <button id="btn-close-trade-compose" type="button"
+          class="w-8 h-8 rounded-full bg-[#2f3445] hover:bg-[#3d445b] text-slate-200 font-black text-xs">✕</button>
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-4">
         <!-- Выбор контрагента -->
-        <div class="flex flex-wrap items-center gap-2 justify-between bg-[#232630] p-2.5 rounded-xl border border-[#3b3f4f]">
+        <div
+          class="flex flex-wrap items-center gap-2 justify-between bg-[#232630] p-2.5 rounded-xl border border-[#3b3f4f]">
           <span class="text-xs font-bold text-slate-300">С кем заключаем договор:</span>
-          <select id="trade-target-select" class="px-3 py-1.5 rounded-lg bg-[#1a1d26] border border-[#3b3f4f] text-white text-xs font-extrabold focus:outline-none focus:border-sky-400"></select>
+          <select id="trade-target-select"
+            class="px-3 py-1.5 rounded-lg bg-[#1a1d26] border border-[#3b3f4f] text-white text-xs font-extrabold focus:outline-none focus:border-sky-400"></select>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Левая колонка: Я отдаю -->
           <div class="bg-[#232630] border border-[#3b3f4f] rounded-2xl p-3 space-y-2.5">
             <div class="flex items-center gap-2 pb-2 border-b border-[#3b3f4f]">
-              <div id="tc-from-avatar" class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-base"></div>
+              <div id="tc-from-avatar"
+                class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-base"></div>
               <div class="min-w-0">
                 <div id="tc-from-name" class="font-black text-white text-xs truncate">Вы</div>
-                <div class="text-[10px] text-emerald-300 font-bold">Отдаёте · Баланс: <span id="tc-from-balance">0 ₸</span></div>
+                <div class="text-[10px] text-emerald-300 font-bold">Отдаёте · Баланс: <span id="tc-from-balance">0
+                    ₸</span></div>
               </div>
             </div>
 
@@ -1094,12 +1378,17 @@
                 <input id="tc-from-cash-input" type="number" min="0" step="10000" value="0"
                   class="w-28 px-2 py-1 rounded-lg bg-[#1a1d26] border border-[#3b3f4f] text-emerald-300 font-black text-right text-xs focus:outline-none focus:border-sky-400" />
               </div>
-              <input id="tc-from-cash-slider" type="range" min="0" max="1000000" step="10000" value="0" class="trade-slider" />
+              <input id="tc-from-cash-slider" type="range" min="0" max="1000000" step="10000" value="0"
+                class="trade-slider" />
               <div class="flex gap-1">
-                <button type="button" data-side="from" data-add="50000" class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+50к</button>
-                <button type="button" data-side="from" data-add="100000" class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+100к</button>
-                <button type="button" data-side="from" data-add="500000" class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+500к</button>
-                <button type="button" data-side="from" data-add="reset" class="tc-quick px-2 py-1 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">Сброс</button>
+                <button type="button" data-side="from" data-add="50000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+50к</button>
+                <button type="button" data-side="from" data-add="100000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+100к</button>
+                <button type="button" data-side="from" data-add="500000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+500к</button>
+                <button type="button" data-side="from" data-add="reset"
+                  class="tc-quick px-2 py-1 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">Сброс</button>
               </div>
             </div>
 
@@ -1112,10 +1401,12 @@
           <!-- Правая колонка: Я получаю -->
           <div class="bg-[#232630] border border-[#3b3f4f] rounded-2xl p-3 space-y-2.5">
             <div class="flex items-center gap-2 pb-2 border-b border-[#3b3f4f]">
-              <div id="tc-to-avatar" class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-base"></div>
+              <div id="tc-to-avatar"
+                class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-base"></div>
               <div class="min-w-0">
                 <div id="tc-to-name" class="font-black text-white text-xs truncate">Игрок</div>
-                <div class="text-[10px] text-amber-300 font-bold">Получаете · Баланс: <span id="tc-to-balance">0 ₸</span></div>
+                <div class="text-[10px] text-amber-300 font-bold">Получаете · Баланс: <span id="tc-to-balance">0
+                    ₸</span></div>
               </div>
             </div>
 
@@ -1125,12 +1416,17 @@
                 <input id="tc-to-cash-input" type="number" min="0" step="10000" value="0"
                   class="w-28 px-2 py-1 rounded-lg bg-[#1a1d26] border border-[#3b3f4f] text-amber-300 font-black text-right text-xs focus:outline-none focus:border-sky-400" />
               </div>
-              <input id="tc-to-cash-slider" type="range" min="0" max="1000000" step="10000" value="0" class="trade-slider" />
+              <input id="tc-to-cash-slider" type="range" min="0" max="1000000" step="10000" value="0"
+                class="trade-slider" />
               <div class="flex gap-1">
-                <button type="button" data-side="to" data-add="50000" class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+50к</button>
-                <button type="button" data-side="to" data-add="100000" class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+100к</button>
-                <button type="button" data-side="to" data-add="500000" class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+500к</button>
-                <button type="button" data-side="to" data-add="reset" class="tc-quick px-2 py-1 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">Сброс</button>
+                <button type="button" data-side="to" data-add="50000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+50к</button>
+                <button type="button" data-side="to" data-add="100000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+100к</button>
+                <button type="button" data-side="to" data-add="500000"
+                  class="tc-quick flex-1 py-1 rounded bg-[#1a1d26] hover:bg-[#2f3445] text-[10px] font-bold text-slate-200">+500к</button>
+                <button type="button" data-side="to" data-add="reset"
+                  class="tc-quick px-2 py-1 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">Сброс</button>
               </div>
             </div>
 
@@ -1155,8 +1451,10 @@
       </div>
 
       <div class="px-4 py-3 bg-[#232630] border-t border-[#3b3f4f] flex items-center justify-end gap-2">
-        <button id="btn-cancel-trade-compose" type="button" class="px-4 py-2.5 rounded-xl bg-[#2f3445] hover:bg-[#3c4358] text-slate-200 font-bold text-xs">Отмена</button>
-        <button id="btn-send-trade" type="button" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition active:scale-95">
+        <button id="btn-cancel-trade-compose" type="button"
+          class="px-4 py-2.5 rounded-xl bg-[#2f3445] hover:bg-[#3c4358] text-slate-200 font-bold text-xs">Отмена</button>
+        <button id="btn-send-trade" type="button"
+          class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition active:scale-95">
           ⇄ Отправить договор
         </button>
       </div>
@@ -1164,48 +1462,62 @@
   </div>
 
   <!-- ========== МОДАЛКА: ВХОДЯЩИЙ ТОРГОВЫЙ ДОГОВОР ========== -->
-  <div id="modal-trade-incoming" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+  <div id="modal-trade-incoming"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="w-full max-w-xl max-h-[92vh] flex flex-col trade-modal-card overflow-hidden">
       <div class="px-4 py-3 bg-[#232630] border-b border-[#3b3f4f] flex items-center justify-between gap-2">
         <div>
           <h3 class="font-black text-sky-300 text-sm sm:text-base uppercase">⇄ Входящий договор</h3>
           <div id="ti-subtitle" class="text-[11px] text-slate-400 font-bold"></div>
         </div>
-        <button id="btn-trade-fold" type="button" class="px-2.5 py-1 rounded-lg bg-[#2f3445] hover:bg-[#3d445b] text-slate-200 text-[10px] font-bold">К полю</button>
+        <button id="btn-trade-fold" type="button"
+          class="px-2.5 py-1 rounded-lg bg-[#2f3445] hover:bg-[#3d445b] text-slate-200 text-[10px] font-bold">К
+          полю</button>
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-[#232630] border border-[#3b3f4f] rounded-2xl p-3 space-y-2">
             <div class="flex items-center gap-2 pb-1.5 border-b border-[#3b3f4f]">
-              <div id="ti-from-avatar" class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-sm flex-shrink-0"></div>
+              <div id="ti-from-avatar"
+                class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-sm flex-shrink-0">
+              </div>
               <div class="text-xs font-black text-white truncate"><span id="ti-from-name"></span> отдаёт</div>
             </div>
-            <div class="text-xs font-bold text-slate-300">Деньги: <b id="ti-from-cash" class="text-emerald-300">0 ₸</b></div>
+            <div class="text-xs font-bold text-slate-300">Деньги: <b id="ti-from-cash" class="text-emerald-300">0 ₸</b>
+            </div>
             <div id="ti-from-props" class="space-y-1 text-xs"></div>
           </div>
 
           <div class="bg-[#232630] border border-[#3b3f4f] rounded-2xl p-3 space-y-2">
             <div class="flex items-center gap-2 pb-1.5 border-b border-[#3b3f4f]">
-              <div id="ti-to-avatar" class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-sm flex-shrink-0"></div>
+              <div id="ti-to-avatar"
+                class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-sm flex-shrink-0">
+              </div>
               <div class="text-xs font-black text-white truncate"><span id="ti-to-name"></span> отдаёт</div>
             </div>
-            <div class="text-xs font-bold text-slate-300">Деньги: <b id="ti-to-cash" class="text-amber-300">0 ₸</b></div>
+            <div class="text-xs font-bold text-slate-300">Деньги: <b id="ti-to-cash" class="text-amber-300">0 ₸</b>
+            </div>
             <div id="ti-to-props" class="space-y-1 text-xs"></div>
           </div>
         </div>
 
-        <div id="ti-summary-line" class="bg-[#1a1d26] border border-[#3b3f4f] rounded-xl px-3 py-2 text-center text-[11px] font-bold text-slate-300"></div>
+        <div id="ti-summary-line"
+          class="bg-[#1a1d26] border border-[#3b3f4f] rounded-xl px-3 py-2 text-center text-[11px] font-bold text-slate-300">
+        </div>
       </div>
 
       <div class="px-4 py-3 bg-[#232630] border-t border-[#3b3f4f] grid grid-cols-3 gap-2">
-        <button id="btn-trade-accept" type="button" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition active:scale-95">
+        <button id="btn-trade-accept" type="button"
+          class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition active:scale-95">
           ✓ Принять
         </button>
-        <button id="btn-trade-counter" type="button" class="py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition active:scale-95">
+        <button id="btn-trade-counter" type="button"
+          class="py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition active:scale-95">
           ⇄ Встречное
         </button>
-        <button id="btn-trade-decline" type="button" class="py-2.5 rounded-xl bg-rose-600/85 hover:bg-rose-500 text-white font-black text-xs transition active:scale-95">
+        <button id="btn-trade-decline" type="button"
+          class="py-2.5 rounded-xl bg-rose-600/85 hover:bg-rose-500 text-white font-black text-xs transition active:scale-95">
           ✕ Отклонить
         </button>
       </div>
@@ -1213,15 +1525,19 @@
   </div>
 
   <!-- ========== МОДАЛКА: ПОБЕДА / ФИНАЛЬНОЕ ПОРАЖЕНИЕ ========== -->
-  <div id="modal-winner" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden">
+  <div id="modal-winner"
+    class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden">
     <!-- Адаптивный холст для анимации конфетти -->
     <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
 
-    <div id="end-modal-card" class="relative z-10 w-full max-w-md max-h-[92vh] flex flex-col end-card-victory end-pop-in rounded-3xl overflow-hidden">
+    <div id="end-modal-card"
+      class="relative z-10 w-full max-w-md max-h-[92vh] flex flex-col end-card-victory end-pop-in rounded-3xl overflow-hidden">
       <!-- Бейдж демо-предпросмотра -->
-      <div id="end-demo-bar" class="hidden px-4 py-1.5 bg-sky-500/20 border-b border-sky-400/40 flex items-center justify-between text-[10px] font-bold text-sky-200">
+      <div id="end-demo-bar"
+        class="hidden px-4 py-1.5 bg-sky-500/20 border-b border-sky-400/40 flex items-center justify-between text-[10px] font-bold text-sky-200">
         <span>👁 РЕЖИМ ПРЕДПРОСМОТРА</span>
-        <button id="btn-close-end-demo" type="button" class="px-2 py-0.5 rounded bg-sky-400/25 hover:bg-sky-400/45 text-white font-black">Закрыть ✕</button>
+        <button id="btn-close-end-demo" type="button"
+          class="px-2 py-0.5 rounded bg-sky-400/25 hover:bg-sky-400/45 text-white font-black">Закрыть ✕</button>
       </div>
 
       <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-center">
@@ -1233,9 +1549,12 @@
         </div>
 
         <!-- Карточка главного героя (победителя) -->
-        <div id="end-hero-box" class="bg-black/30 border border-amber-400/35 rounded-2xl p-3.5 flex items-center justify-center gap-3">
+        <div id="end-hero-box"
+          class="bg-black/30 border border-amber-400/35 rounded-2xl p-3.5 flex items-center justify-center gap-3">
           <div class="relative flex-shrink-0">
-            <div id="winner-avatar" class="w-12 h-12 rounded-full border-2 border-amber-300 flex items-center justify-center text-2xl shadow-lg">👑</div>
+            <div id="winner-avatar"
+              class="w-12 h-12 rounded-full border-2 border-amber-300 flex items-center justify-center text-2xl shadow-lg">
+              👑</div>
             <span id="winner-crown-badge" class="absolute -top-2 -right-1 text-sm">✨</span>
           </div>
           <div class="text-left min-w-0">
@@ -1282,11 +1601,14 @@
   </div>
 
   <!-- ========== МОДАЛКА: БАНКРОТСТВО (ВЫБЫТИЕ В ХОДЕ ИГРЫ) ========== -->
-  <div id="modal-bankrupt" class="hidden fixed inset-0 z-[58] bg-black/82 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div id="modal-bankrupt"
+    class="hidden fixed inset-0 z-[58] bg-black/82 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="w-full max-w-sm end-card-defeat end-pop-in rounded-3xl overflow-hidden">
-      <div id="bankrupt-demo-bar" class="hidden px-4 py-1.5 bg-sky-500/20 border-b border-sky-400/40 flex items-center justify-between text-[10px] font-bold text-sky-200">
+      <div id="bankrupt-demo-bar"
+        class="hidden px-4 py-1.5 bg-sky-500/20 border-b border-sky-400/40 flex items-center justify-between text-[10px] font-bold text-sky-200">
         <span>👁 РЕЖИМ ПРЕДПРОСМОТРА</span>
-        <button id="btn-close-bankrupt-demo" type="button" class="px-2 py-0.5 rounded bg-sky-400/25 hover:bg-sky-400/45 text-white font-black">Закрыть ✕</button>
+        <button id="btn-close-bankrupt-demo" type="button"
+          class="px-2 py-0.5 rounded bg-sky-400/25 hover:bg-sky-400/45 text-white font-black">Закрыть ✕</button>
       </div>
 
       <div class="p-6 text-center space-y-4">
@@ -1299,7 +1621,8 @@
 
         <div class="space-y-1">
           <div id="bankrupt-player-name" class="text-lg font-black text-white">—</div>
-          <div id="bankrupt-reason" class="text-xs font-semibold text-rose-200/90">Вы не смогли расплатиться по долгам</div>
+          <div id="bankrupt-reason" class="text-xs font-semibold text-rose-200/90">Вы не смогли расплатиться по долгам
+          </div>
         </div>
 
         <div class="bg-black/30 border border-rose-400/30 rounded-2xl p-3 flex items-center justify-around text-xs">
@@ -1991,13 +2314,12 @@
         const isMeRow = isDefeat && p.id === focusId;
         const pWorth = calcPlayerNetWorth(state, p);
         const row = document.createElement('div');
-        row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs ${
-          idx === 0
-            ? 'bg-amber-500/15 border-amber-400/45'
-            : isMeRow
-              ? 'bg-rose-500/15 border-rose-400/50'
-              : 'bg-black/25 border-white/10'
-        }`;
+        row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs ${idx === 0
+          ? 'bg-amber-500/15 border-amber-400/45'
+          : isMeRow
+            ? 'bg-rose-500/15 border-rose-400/50'
+            : 'bg-black/25 border-white/10'
+          }`;
         row.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-5 text-center font-black text-sm flex-shrink-0">${medals[idx] || (idx + 1)}</span>
@@ -2019,11 +2341,10 @@
       } else {
         rematchBtn.textContent = '🔄 Сыграть ещё';
       }
-      rematchBtn.className = `w-full py-3 rounded-2xl font-black text-sm shadow-lg transition active:scale-95 ${
-        isDefeat
-          ? 'bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white'
-          : 'bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950'
-      }`;
+      rematchBtn.className = `w-full py-3 rounded-2xl font-black text-sm shadow-lg transition active:scale-95 ${isDefeat
+        ? 'bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white'
+        : 'bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950'
+        }`;
 
       $('modal-winner').classList.remove('hidden');
       if (isDefeat) {
@@ -2088,11 +2409,11 @@
     // ============ СИНХРОНИЗАЦИЯ (ЛОКАЛЬНО И PEERJS) ============
     function destroyPeer() {
       try {
-        guestConns.forEach((c) => { try { c.close(); } catch {} });
+        guestConns.forEach((c) => { try { c.close(); } catch { } });
         guestConns.clear();
-        if (hostConn) { try { hostConn.close(); } catch {} hostConn = null; }
-        if (peer) { try { peer.destroy(); } catch {} peer = null; }
-      } catch {}
+        if (hostConn) { try { hostConn.close(); } catch { } hostConn = null; }
+        if (peer) { try { peer.destroy(); } catch { } peer = null; }
+      } catch { }
       isPeerHost = false;
     }
 
@@ -2403,9 +2724,8 @@
         btn.type = 'button';
         btn.title = t.label;
         const active = selectedToken.emoji === t.emoji;
-        btn.className = `aspect-square rounded-xl border text-lg flex items-center justify-center transition ${
-          active ? 'bg-sky-500/25 border-sky-400 scale-105' : 'bg-[#262a36] border-[#3d4357] hover:border-slate-400'
-        }`;
+        btn.className = `aspect-square rounded-xl border text-lg flex items-center justify-center transition ${active ? 'bg-sky-500/25 border-sky-400 scale-105' : 'bg-[#262a36] border-[#3d4357] hover:border-slate-400'
+          }`;
         btn.textContent = t.emoji;
         btn.onclick = () => { selectedToken = t; initTokenPicker(); };
         box.appendChild(btn);
@@ -2593,15 +2913,25 @@
         { el: $('die-1'), val: Math.max(1, Math.min(6, d1 || 1)) },
         { el: $('die-2'), val: Math.max(1, Math.min(6, d2 || 1)) },
       ];
-      pair.forEach(({ el, val }) => {
+      pair.forEach(({ el, val }, idx) => {
         if (!el) return;
         const rot = FACE_ROTATIONS[val];
-        if (animate) {
-          el.classList.remove('rolling');
-          void el.offsetWidth;
-          el.classList.add('rolling');
-        }
+        const from = el.style.transform || 'rotateX(0deg) rotateY(0deg)';
+        const spinX = 360 * (2 + Math.floor(Math.random() * 2));
+        const spinY = 360 * (2 + Math.floor(Math.random() * 2)) * (idx === 0 ? 1 : -1);
         el.style.transform = `rotateX(${rot.x}deg) rotateY(${rot.y}deg)`;
+        if (!animate || !el.animate) return;
+        el.getAnimations().forEach((a) => a.cancel());
+        el.animate(
+          [
+            { transform: `translateY(0) ${from}` },
+            { transform: `translateY(-30px) rotateX(${(rot.x + spinX) * 0.4}deg) rotateY(${(rot.y + spinY) * 0.4}deg) rotateZ(25deg) scale(1.12)`, offset: 0.4 },
+            { transform: `translateY(4px) rotateX(${(rot.x + spinX) * 0.78}deg) rotateY(${(rot.y + spinY) * 0.78}deg) rotateZ(-10deg) scale(0.96)`, offset: 0.75 },
+            { transform: `translateY(-6px) rotateX(${(rot.x + spinX) * 0.92}deg) rotateY(${(rot.y + spinY) * 0.92}deg) scale(1.02)`, offset: 0.9 },
+            { transform: `translateY(0) rotateX(${rot.x + spinX}deg) rotateY(${rot.y + spinY}deg) scale(1)` },
+          ],
+          { duration: 800, easing: 'cubic-bezier(0.25, 0.7, 0.3, 1)' }
+        );
       });
     }
 
@@ -2934,15 +3264,14 @@
         }).join('');
 
         const card = document.createElement('div');
-        card.className = `rounded-2xl p-2.5 border transition cursor-pointer ${
-          p.bankrupt
-            ? 'bg-[#1a1d26]/60 border-[#2f3342] opacity-55'
-            : isFiltered
-              ? 'bg-[#2a3147] border-white ring-2 ring-sky-400'
-              : isTurn
-                ? 'bg-[#2b3042] border-sky-400/80 shadow-lg'
-                : 'bg-[#242834] border-[#3a3f50] hover:border-slate-500'
-        }`;
+        card.className = `rounded-2xl p-2.5 border transition cursor-pointer ${p.bankrupt
+          ? 'bg-[#1a1d26]/60 border-[#2f3342] opacity-55'
+          : isFiltered
+            ? 'bg-[#2a3147] border-white ring-2 ring-sky-400'
+            : isTurn
+              ? 'bg-[#2b3042] border-sky-400/80 shadow-lg'
+              : 'bg-[#242834] border-[#3a3f50] hover:border-slate-500'
+          }`;
 
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
@@ -3200,7 +3529,7 @@
       $('mob-btn-roll').disabled = true;
       playTone(380, 0.08, 'square', 0.04);
       setDiceVisual(d1, d2, true);
-      await new Promise((r) => setTimeout(r, 760));
+      await new Promise((r) => setTimeout(r, 820));
 
       const state = JSON.parse(JSON.stringify(gameState));
       const player = state.players[state.turnIndex];
@@ -3606,13 +3935,12 @@
           const prog = getGroupProgress(gameState, activeId, cell.group);
           const groupMortgaged = hasAnyMortgagedInGroup(gameState, cell.group);
           const statusBadge = document.createElement('div');
-          statusBadge.className = `text-[11px] font-bold px-2.5 py-1.5 rounded-xl text-center ${
-            !prog.isComplete
-              ? 'bg-amber-50 text-amber-800 border border-amber-200'
-              : groupMortgaged
-                ? 'bg-rose-50 text-rose-800 border border-rose-200'
-                : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-          }`;
+          statusBadge.className = `text-[11px] font-bold px-2.5 py-1.5 rounded-xl text-center ${!prog.isComplete
+            ? 'bg-amber-50 text-amber-800 border border-amber-200'
+            : groupMortgaged
+              ? 'bg-rose-50 text-rose-800 border border-rose-200'
+              : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+            }`;
           statusBadge.textContent = !prog.isComplete
             ? `Собрано ${prog.ownedCount}/${prog.totalCount} — нужна вся монополия`
             : groupMortgaged
@@ -3785,15 +4113,14 @@
                 <div class="w-3 h-10 rounded-full flex-shrink-0" style="background:${isMort ? '#e11d48' : cell.color}"></div>
                 <div class="min-w-0">
                   <div class="font-bold text-white text-sm truncate">${cell.name}${badgeHtml}</div>
-                  <div class="text-[11px] text-slate-400">${
-                    isMort
-                      ? 'Аренда: 0 ₸ (в залоге)'
-                      : isRail
-                        ? `Аренда: ${formatK(TRANSPORT_RENTS[Math.max(0, railCount - 1)])}`
-                        : isUtil
-                          ? `Аренда: сумма × ${utilCount >= 2 ? '25 000' : '10 000'} ₸`
-                          : `${cell.city} · Филиалов: ${prop.houses >= 5 ? 'Отель ★' : prop.houses}`
-                  }</div>
+                  <div class="text-[11px] text-slate-400">${isMort
+              ? 'Аренда: 0 ₸ (в залоге)'
+              : isRail
+                ? `Аренда: ${formatK(TRANSPORT_RENTS[Math.max(0, railCount - 1)])}`
+                : isUtil
+                  ? `Аренда: сумма × ${utilCount >= 2 ? '25 000' : '10 000'} ₸`
+                  : `${cell.city} · Филиалов: ${prop.houses >= 5 ? 'Отель ★' : prop.houses}`
+            }</div>
                 </div>
               </div>
             </div>
@@ -4401,13 +4728,12 @@
         const isCurrent = p.id === currentBidderId;
         const isLeader = p.id === auc.highestBidderId;
         const chip = document.createElement('span');
-        chip.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-          isCurrent
-            ? 'bg-sky-500/25 border-sky-400 text-white ring-1 ring-sky-400'
-            : isPassed || isDecliner
-              ? 'bg-[#1a1d26] border-[#3b3f4f] text-slate-500 line-through'
-              : 'bg-[#232630] border-[#4a5168] text-slate-200'
-        }`;
+        chip.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${isCurrent
+          ? 'bg-sky-500/25 border-sky-400 text-white ring-1 ring-sky-400'
+          : isPassed || isDecliner
+            ? 'bg-[#1a1d26] border-[#3b3f4f] text-slate-500 line-through'
+            : 'bg-[#232630] border-[#4a5168] text-slate-200'
+          }`;
         chip.innerHTML = `<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${p.color}"></span>${isLeader ? '👑 ' : ''}${escapeHtml(p.name)}${isDecliner ? ' (отк.)' : isPassed ? ' (пас)' : ''}`;
         partBox.appendChild(chip);
       });
@@ -4485,7 +4811,7 @@
 
       $('btn-leave-lobby').onclick = () => {
         if (!isLocalMode && !isPeerHost && hostConn && hostConn.open) {
-          try { hostConn.send({ type: 'LEAVE', playerId: myPlayerId }); } catch {}
+          try { hostConn.send({ type: 'LEAVE', playerId: myPlayerId }); } catch { }
         }
         destroyPeer();
         gameState = null;
@@ -4713,4 +5039,5 @@
     });
   </script>
 </body>
+
 </html>
